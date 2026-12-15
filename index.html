@@ -206,22 +206,36 @@ function choose(type){
   </form>
 </section>
 
-<script>
+ <script>
+document.querySelectorAll(".item button").forEach(button => {
+  button.addEventListener("click", function() {
+    const type = this.getAttribute("onclick").match(/choose\('(.+?)'\)/)[1];
+
+    const select = document.querySelector(
+      '#dreamixOrder select[name="videoType"]'
+    );
+
+    const types = {
+      "Романтика": "Романтическое видео",
+      "День рождения": "Видео на день рождения",
+      "Киногерой": "Киногерой",
+      "Юмор": "Юмористическое видео"
+    };
+
+    select.value = types[type];
+
+    document.querySelector(".order-section").scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+});
+
 document.getElementById("dreamixOrder")
 .addEventListener("submit", function(e) {
   e.preventDefault();
 
-  const form = this;
-  const button = form.querySelector("button");
-
-  button.disabled = true;
-  button.textContent = "Заказ подготовлен...";
-
   document.getElementById("orderMessage").textContent =
-    "Форма работает! Подключение Telegram будет следующим этапом.";
-
-  button.disabled = false;
-  button.textContent = "Отправить заказ";
+    "Форма работает! Скоро подключим отправку заказа в Telegram.";
 });
 </script>
 </body>
