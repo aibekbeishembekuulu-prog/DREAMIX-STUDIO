@@ -252,30 +252,38 @@ footer{
  <div class="grid">
 
   <div class="item">
-   <div class="emoji">❤️</div>
-   <h3>Романтика</h3>
-   <p>Особенное романтическое видео для любимого человека.</p>
-   <button type="button" onclick="choose('Романтика')">Выбрать</button>
-  </div>
-
-  <div class="item">
    <div class="emoji">🎂</div>
    <h3>День рождения</h3>
-   <p>Персональное поздравительное видео с фотографией и пожеланиями.</p>
+   <p>Яркое персональное поздравление с фотографией, пожеланиями и красивыми эффектами.</p>
+   <p><strong>15 секунд</strong></p>
+   <h3 style="color:#a78bfa">199 сом</h3>
    <button type="button" onclick="choose('День рождения')">Выбрать</button>
   </div>
 
   <div class="item">
    <div class="emoji">🎬</div>
    <h3>Киногерой</h3>
-   <p>Представь себя главным героем настоящего фильма.</p>
+   <p>Преврати свою фотографию в эффектную кинематографическую сцену.</p>
+   <p><strong>15 секунд</strong></p>
+   <h3 style="color:#a78bfa">199 сом</h3>
    <button type="button" onclick="choose('Киногерой')">Выбрать</button>
+  </div>
+
+  <div class="item">
+   <div class="emoji">❤️</div>
+   <h3>Романтика</h3>
+   <p>Красивое романтическое видео с атмосферой любви и индивидуальным пожеланием.</p>
+   <p><strong>20 секунд</strong></p>
+   <h3 style="color:#a78bfa">349 сом</h3>
+   <button type="button" onclick="choose('Романтика')">Выбрать</button>
   </div>
 
   <div class="item">
    <div class="emoji">😂</div>
    <h3>Юмор</h3>
-   <p>Создай смешное и оригинальное видео для своих друзей.</p>
+   <p>Необычное смешное видео с твоим участием и яркими эффектами.</p>
+   <p><strong>15 секунд</strong></p>
+   <h3 style="color:#a78bfa">199 сом</h3>
    <button type="button" onclick="choose('Юмор')">Выбрать</button>
   </div>
 
@@ -414,7 +422,6 @@ document.getElementById("dreamixOrder").addEventListener(
     "❌ " + (error.message || "Ошибка соединения. Попробуйте ещё раз.");
 
   }finally{
-
    button.disabled = false;
    button.textContent = "Отправить заказ";
 
