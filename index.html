@@ -96,5 +96,133 @@ function choose(type){
  alert(type+" выбрано! Функция оформления заказа скоро появится.");
 }
 </script>
+ <style>
+.order-section {
+  max-width: 520px;
+  margin: 45px auto;
+  padding: 24px;
+  background: #171525;
+  border: 1px solid #39304f;
+  border-radius: 20px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.order-section h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+.order-section p {
+  text-align: center;
+  color: #b9b2ca;
+}
+.order-section label {
+  display: block;
+  margin: 16px 0 7px;
+}
+.order-section input,
+.order-section select,
+.order-section textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #514768;
+  border-radius: 10px;
+  background: #242034;
+  color: white;
+  font-size: 15px;
+}
+.order-section button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #8b5cf6;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+.order-section button:disabled {
+  opacity: .5;
+}
+#orderMessage {
+  margin-top: 15px;
+  color: #c4b5fd;
+  text-align: center;
+}
+</style>
+
+<section class="order-section">
+  <h2>🎬 Закажи своё видео</h2>
+  <p>Создай уникальное видео с помощью AI</p>
+
+  <form id="dreamixOrder">
+
+    <label>Выберите тип видео</label>
+    <select name="videoType" required>
+      <option value="">Выберите вариант</option>
+      <option>Романтическое видео</option>
+      <option>Видео на день рождения</option>
+      <option>Киногерой</option>
+      <option>Юмористическое видео</option>
+      <option>Персональное поздравление</option>
+    </select>
+
+    <label>Загрузите фотографию</label>
+    <input
+      type="file"
+      name="photo"
+      accept="image/*"
+      required
+    >
+
+    <label>Дополнительная фотография (необязательно)</label>
+    <input
+      type="file"
+      name="photo2"
+      accept="image/*"
+    >
+
+    <label>Текст или пожелание</label>
+    <textarea
+      name="message"
+      rows="4"
+      placeholder="Напишите, каким должно быть видео..."
+    ></textarea>
+
+    <label>Ваш Telegram или телефон</label>
+    <input
+      type="text"
+      name="contact"
+      placeholder="@username или +996..."
+      required
+    >
+
+    <button type="submit">
+      Отправить заказ
+    </button>
+
+    <div id="orderMessage"></div>
+  </form>
+</section>
+
+<script>
+document.getElementById("dreamixOrder")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const form = this;
+  const button = form.querySelector("button");
+
+  button.disabled = true;
+  button.textContent = "Заказ подготовлен...";
+
+  document.getElementById("orderMessage").textContent =
+    "Форма работает! Подключение Telegram будет следующим этапом.";
+
+  button.disabled = false;
+  button.textContent = "Отправить заказ";
+});
+</script>
 </body>
 </html>
