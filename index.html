@@ -365,10 +365,10 @@ const API_URL = "https://dremix-api.aibekbeishembekuulu.workers.dev";
 function choose(type){
 
  const types = {
-  "Романтика":"Романтическое видео",
-  "День рождения":"Видео на день рождения",
-  "Киногерой":"Киногерой",
-  "Юмор":"Юмористическое видео"
+  "Романтика":"Романтика — 349 сом",
+  "День рождения":"День рождения — 199 сом",
+  "Киногерой":"Киногерой — 199 сом",
+  "Юмор":"Юмор — 199 сом"
  };
 
  const select = document.querySelector(
@@ -381,7 +381,6 @@ function choose(type){
   behavior:"smooth"
  });
 }
-
 document.getElementById("dreamixOrder").addEventListener(
  "submit",
  async function(e){
