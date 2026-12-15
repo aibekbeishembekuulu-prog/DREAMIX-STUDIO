@@ -5,85 +5,345 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DREAMIX STUDIO — AI Video Magic</title>
 <meta name="description" content="Создавайте уникальные AI-видео и персональные поздравления из своих фотографий.">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#0b0b13;color:white}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#0b0b13;
+ color:white;
+}
+
+header{
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo{
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
 .logo span{color:#a78bfa}
-nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{padding:65px 7% 45px;text-align:center}
-.tag{color:#c4b5fd;font-size:13px;letter-spacing:3px}
-h1{font-size:clamp(38px,7vw,68px);margin:22px 0;line-height:1.08}
+
+nav a{
+ color:#ddd;
+ text-decoration:none;
+ margin-left:20px;
+ font-size:14px;
+}
+
+.hero{
+ padding:65px 7% 45px;
+ text-align:center;
+}
+
+.tag{
+ color:#c4b5fd;
+ font-size:13px;
+ letter-spacing:3px;
+}
+
+h1{
+ font-size:clamp(38px,7vw,68px);
+ margin:22px 0;
+ line-height:1.08;
+}
+
 h1 span{color:#a78bfa}
-.hero p{color:#aaa;max-width:580px;margin:auto;line-height:1.7}
-.btn{display:inline-block;background:#8b5cf6;color:white;padding:16px 28px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:28px}
+
+.hero p{
+ color:#aaa;
+ max-width:580px;
+ margin:auto;
+ line-height:1.7;
+}
+
+.btn{
+ display:inline-block;
+ background:#8b5cf6;
+ color:white;
+ padding:16px 28px;
+ border-radius:12px;
+ text-decoration:none;
+ font-weight:bold;
+ margin-top:28px;
+}
+
 .section{padding:45px 7%}
-.section h2{text-align:center;font-size:30px;margin-bottom:12px}
-.sub{text-align:center;color:#999;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.item{background:#171725;border:1px solid #29293b;border-radius:18px;padding:24px;transition:.2s}
-.item:hover{border-color:#a78bfa;transform:translateY(-4px)}
-.emoji{font-size:35px;margin-bottom:15px}
+
+.section h2{
+ text-align:center;
+ font-size:30px;
+ margin-bottom:12px;
+}
+
+.sub{
+ text-align:center;
+ color:#999;
+ margin-bottom:30px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+
+.item{
+ background:#171725;
+ border:1px solid #29293b;
+ border-radius:18px;
+ padding:24px;
+ transition:.2s;
+}
+
+.item:hover{
+ border-color:#a78bfa;
+ transform:translateY(-4px);
+}
+
+.emoji{
+ font-size:35px;
+ margin-bottom:15px;
+}
+
 .item h3{margin-bottom:10px}
-.item p{color:#aaa;font-size:14px;line-height:1.6}
-.item button{margin-top:18px;background:#8b5cf6;border:0;color:white;padding:11px 17px;border-radius:9px;cursor:pointer}
-.steps{max-width:650px;margin:auto;color:#ccc;line-height:2}
-footer{text-align:center;padding:35px;color:#777;border-top:1px solid #252536}
+
+.item p{
+ color:#aaa;
+ font-size:14px;
+ line-height:1.6;
+}
+
+.item button{
+ margin-top:18px;
+ background:#8b5cf6;
+ border:0;
+ color:white;
+ padding:11px 17px;
+ border-radius:9px;
+ cursor:pointer;
+}
+
+.steps{
+ max-width:650px;
+ margin:auto;
+ color:#ccc;
+ line-height:2;
+}
+
+.order-section{
+ max-width:520px;
+ margin:45px auto;
+ padding:24px;
+ background:#171525;
+ border:1px solid #39304f;
+ border-radius:20px;
+ color:white;
+}
+
+.order-section h2{
+ text-align:center;
+ margin-bottom:10px;
+}
+
+.order-section p{
+ text-align:center;
+ color:#b9b2ca;
+}
+
+.order-section label{
+ display:block;
+ margin:16px 0 7px;
+}
+
+.order-section input,
+.order-section select,
+.order-section textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #514768;
+ border-radius:10px;
+ background:#242034;
+ color:white;
+ font-size:15px;
+}
+
+.order-section input[type="file"]{
+ font-size:13px;
+}
+
+.order-section button{
+ width:100%;
+ margin-top:22px;
+ padding:15px;
+ border:none;
+ border-radius:12px;
+ background:#8b5cf6;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.order-section button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+#orderMessage{
+ margin-top:15px;
+ color:#c4b5fd;
+ text-align:center;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+
+footer{
+ text-align:center;
+ padding:35px;
+ color:#777;
+ border-top:1px solid #252536;
+}
+
+@media(max-width:600px){
+ header{padding:18px 5%}
+ .logo{font-size:20px}
+ nav a{margin-left:10px;font-size:12px}
+ .hero{padding:50px 5% 35px}
+ .section{padding:35px 5%}
+ .order-section{margin:35px 5%;padding:20px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">DREAMIX<span> STUDIO</span></div>
- <nav><a href="#services">Услуги</a><a href="#how">Как это работает?</a></nav>
+ <nav>
+  <a href="#services">Услуги</a>
+  <a href="#how">Как это работает?</a>
+ </nav>
 </header>
 
 <section class="hero">
  <div class="tag">✨ AI VIDEO CREATION STUDIO</div>
+
  <h1>Преврати свою мечту <span>в видео!</span></h1>
- <p>Загрузи фотографию, выбери понравившийся стиль и создай уникальное персональное видео.</p>
+
+ <p>
+ Загрузи фотографию, выбери понравившийся стиль
+ и создай уникальное персональное видео.
+ </p>
+
  <a class="btn" href="#services">🎬 Создать видео</a>
 </section>
 
 <section class="section" id="services">
  <h2>Выбери своё видео</h2>
  <p class="sub">Создадим особенное видео специально для тебя</p>
+
  <div class="grid">
+
   <div class="item">
    <div class="emoji">❤️</div>
    <h3>Романтика</h3>
    <p>Особенное романтическое видео для любимого человека.</p>
-   <button onclick="choose('Романтика')">Выбрать</button>
+   <button type="button" onclick="choose('Романтика')">Выбрать</button>
   </div>
+
   <div class="item">
    <div class="emoji">🎂</div>
    <h3>День рождения</h3>
    <p>Персональное поздравительное видео с фотографией и пожеланиями.</p>
-   <button onclick="choose('День рождения')">Выбрать</button>
+   <button type="button" onclick="choose('День рождения')">Выбрать</button>
   </div>
+
   <div class="item">
    <div class="emoji">🎬</div>
    <h3>Киногерой</h3>
    <p>Представь себя главным героем настоящего фильма.</p>
-   <button onclick="choose('Киногерой')">Выбрать</button>
+   <button type="button" onclick="choose('Киногерой')">Выбрать</button>
   </div>
+
   <div class="item">
    <div class="emoji">😂</div>
    <h3>Юмор</h3>
    <p>Создай смешное и оригинальное видео для своих друзей.</p>
-   <button onclick="choose('Юмор')">Выбрать</button>
+   <button type="button" onclick="choose('Юмор')">Выбрать</button>
   </div>
+
  </div>
 </section>
 
 <section class="section" id="how">
  <h2>Как это работает?</h2>
  <p class="sub">Всего три простых шага</p>
+
  <div class="steps">
   1. 🎨 Выбери видеошаблон.<br>
   2. 📸 Загрузи фотографию и добавь текст поздравления.<br>
   3. ✨ Искусственный интеллект создаст твоё видео.
  </div>
+</section>
+
+<section class="order-section">
+ <h2>🎬 Закажи своё видео</h2>
+ <p>Создай уникальное видео с помощью AI</p>
+
+ <form id="dreamixOrder">
+
+  <label>Выберите тип видео</label>
+  <select name="videoType" required>
+   <option value="">Выберите вариант</option>
+   <option value="Романтическое видео">Романтическое видео</option>
+   <option value="Видео на день рождения">Видео на день рождения</option>
+   <option value="Киногерой">Киногерой</option>
+   <option value="Юмористическое видео">Юмористическое видео</option>
+   <option value="Персональное поздравление">Персональное поздравление</option>
+  </select>
+
+  <label>Загрузите фотографию</label>
+  <input
+   type="file"
+   name="photo"
+   accept="image/jpeg,image/png,image/webp"
+   required
+  >
+
+  <label>Дополнительная фотография (необязательно)</label>
+  <input
+   type="file"
+   name="photo2"
+   accept="image/jpeg,image/png,image/webp"
+  >
+
+  <label>Текст или пожелание</label>
+  <textarea
+   name="message"
+   rows="4"
+   placeholder="Напишите, каким должно быть видео..."
+  ></textarea>
+
+  <label>Ваш Telegram или телефон</label>
+  <input
+   type="text"
+   name="contact"
+   placeholder="@username или +996..."
+   required
+  >
+
+  <button type="submit">Отправить заказ</button>
+
+  <div id="orderMessage" role="status" aria-live="polite"></div>
+
+ </form>
 </section>
 
 <footer>
@@ -92,151 +352,76 @@ footer{text-align:center;padding:35px;color:#777;border-top:1px solid #252536}
 </footer>
 
 <script>
+const API_URL = "https://dremix-api.aibekbeishembekuulu.workers.dev";
+
 function choose(type){
- alert(type+" выбрано! Функция оформления заказа скоро появится.");
+
+ const types = {
+  "Романтика":"Романтическое видео",
+  "День рождения":"Видео на день рождения",
+  "Киногерой":"Киногерой",
+  "Юмор":"Юмористическое видео"
+ };
+
+ const select = document.querySelector(
+  '#dreamixOrder select[name="videoType"]'
+ );
+
+ select.value = types[type] || "";
+
+ document.querySelector(".order-section").scrollIntoView({
+  behavior:"smooth"
+ });
 }
-</script>
- <style>
-.order-section {
-  max-width: 520px;
-  margin: 45px auto;
-  padding: 24px;
-  background: #171525;
-  border: 1px solid #39304f;
-  border-radius: 20px;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-.order-section h2 {
-  text-align: center;
-  margin-bottom: 10px;
-}
-.order-section p {
-  text-align: center;
-  color: #b9b2ca;
-}
-.order-section label {
-  display: block;
-  margin: 16px 0 7px;
-}
-.order-section input,
-.order-section select,
-.order-section textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px;
-  border: 1px solid #514768;
-  border-radius: 10px;
-  background: #242034;
-  color: white;
-  font-size: 15px;
-}
-.order-section button {
-  width: 100%;
-  margin-top: 22px;
-  padding: 15px;
-  border: none;
-  border-radius: 12px;
-  background: #8b5cf6;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-}
-.order-section button:disabled {
-  opacity: .5;
-}
-#orderMessage {
-  margin-top: 15px;
-  color: #c4b5fd;
-  text-align: center;
-}
-</style>
 
-<section class="order-section">
-  <h2>🎬 Закажи своё видео</h2>
-  <p>Создай уникальное видео с помощью AI</p>
+document.getElementById("dreamixOrder").addEventListener(
+ "submit",
+ async function(e){
 
-  <form id="dreamixOrder">
-
-    <label>Выберите тип видео</label>
-    <select name="videoType" required>
-      <option value="">Выберите вариант</option>
-      <option>Романтическое видео</option>
-      <option>Видео на день рождения</option>
-      <option>Киногерой</option>
-      <option>Юмористическое видео</option>
-      <option>Персональное поздравление</option>
-    </select>
-
-    <label>Загрузите фотографию</label>
-    <input
-      type="file"
-      name="photo"
-      accept="image/*"
-      required
-    >
-
-    <label>Дополнительная фотография (необязательно)</label>
-    <input
-      type="file"
-      name="photo2"
-      accept="image/*"
-    >
-
-    <label>Текст или пожелание</label>
-    <textarea
-      name="message"
-      rows="4"
-      placeholder="Напишите, каким должно быть видео..."
-    ></textarea>
-
-    <label>Ваш Telegram или телефон</label>
-    <input
-      type="text"
-      name="contact"
-      placeholder="@username или +996..."
-      required
-    >
-
-    <button type="submit">
-      Отправить заказ
-    </button>
-
-    <div id="orderMessage"></div>
-  </form>
-</section>
-
- <script>
-document.querySelectorAll(".item button").forEach(button => {
-  button.addEventListener("click", function() {
-    const type = this.getAttribute("onclick").match(/choose\('(.+?)'\)/)[1];
-
-    const select = document.querySelector(
-      '#dreamixOrder select[name="videoType"]'
-    );
-
-    const types = {
-      "Романтика": "Романтическое видео",
-      "День рождения": "Видео на день рождения",
-      "Киногерой": "Киногерой",
-      "Юмор": "Юмористическое видео"
-    };
-
-    select.value = types[type];
-
-    document.querySelector(".order-section").scrollIntoView({
-      behavior: "smooth"
-    });
-  });
-});
-
-document.getElementById("dreamixOrder")
-.addEventListener("submit", function(e) {
   e.preventDefault();
 
-  document.getElementById("orderMessage").textContent =
-    "Форма работает! Скоро подключим отправку заказа в Telegram.";
-});
+  const form = this;
+  const button = form.querySelector('button[type="submit"]');
+  const result = document.getElementById("orderMessage");
+
+  if(!form.reportValidity()) return;
+
+  button.disabled = true;
+  button.textContent = "Отправка...";
+  result.textContent = "Отправляем ваш заказ...";
+
+  try{
+
+   const response = await fetch(API_URL + "/order",{
+    method:"POST",
+    body:new FormData(form)
+   });
+
+   const data = await response.json();
+
+   if(!response.ok || !data.success){
+    throw new Error(data.message || "Не удалось отправить заказ");
+   }
+
+   result.textContent =
+    "✅ Заказ успешно отправлен! Скоро мы свяжемся с вами.";
+
+   form.reset();
+
+  }catch(error){
+
+   result.textContent =
+    "❌ " + (error.message || "Ошибка соединения. Попробуйте ещё раз.");
+
+  }finally{
+
+   button.disabled = false;
+   button.textContent = "Отправить заказ";
+
+  }
+ }
+);
 </script>
+
 </body>
 </html>
