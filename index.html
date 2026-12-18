@@ -98,7 +98,7 @@ nav a{margin-left:8px;font-size:12px}
 <p class="sub">597+ эффектов из каталога PixVerse. Выбери свой!</p>
 
 <div class="template-tools">
-<input id="templateSearch" type="search" placeholder="🔍 Поиск шаблона..." autocomplete="off">
+<input id="templateSearch" type="search" placeholder="🔍 Например: любовь, день рождения, танец..." autocomplete="off">
 <select id="templateSort">
 <option value="all">Все шаблоны</option>
 <option value="one">С одной фотографией</option>
@@ -185,8 +185,11 @@ DREAMIX STUDIO © 2026<br>
 </footer>
 
 <script>
-  const API_URL = "https://dremix-api.aibekbeishembekuulu.workers.dev";
+"use strict";
+
+const API_URL = "https://dremix-api.aibekbeishembekuulu.workers.dev";
 const PAGE_SIZE = 20;
+const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
 let allTemplates = [];
 let filteredTemplates = [];
@@ -196,32 +199,31 @@ let selectedTemplate = null;
 const grid = document.getElementById("templatesGrid");
 const message = document.getElementById("templatesMessage");
 const pagination = document.getElementById("pagination");
-
 const form = document.getElementById("dreamixOrder");
 const submitButton = document.getElementById("submitOrder");
 
 // =====================================
-// ОРУСЧА КОТОРМОЛОР ЖАНА АЧКЫЧ СӨЗДӨР
+// ОРУСЧА КОТОРМОЛОР
 // =====================================
 
 const translations = [
 {
-match: /our k-drama love story|k-drama love story/i,
+match: /our k.?drama love story|k.?drama love story/i,
 name: "Наша история любви в стиле дорамы",
-description: "Загрузите две фотографии и превратите вашу историю любви в романтическую корейскую дораму с красивыми кадрами и незабываемыми моментами.",
-tags: "любовь романтика дорама корейская дорама парень девушка пара влюбленные история любви k drama"
+description: "Загрузите две фотографии и превратите вашу историю любви в романтическую корейскую дораму.",
+tags: "любовь романтика дорама корейская дорама парень девушка пара влюбленные история любви"
 },
 {
-match: /love story|romantic love|romance|couple love/i,
+match: /love story|romantic love|romance|couple love|lover|kiss|heart/i,
 name: "Романтическая история любви",
 description: "Создайте красивое романтическое видео из своих фотографий. Идеально для влюблённых и особенных моментов.",
-tags: "любовь романтика романтическое видео пара влюбленные парень девушка отношения"
+tags: "любовь романтика романтическое видео пара влюбленные парень девушка отношения поцелуй сердце"
 },
 {
-match: /birthday|happy birthday|b.?day/i,
+match: /birthday|happy birthday|b.?day|celebration/i,
 name: "Праздничное видео на день рождения",
-description: "Превратите свою фотографию в яркое праздничное видео. Создайте незабываемое поздравление.",
-tags: "день рождения деньрожденный поздравление праздник торт подарок birthday"
+description: "Превратите свою фотографию в яркое праздничное видео и создайте незабываемое поздравление.",
+tags: "день рождения поздравление праздник торт подарок именинник birthday"
 },
 {
 match: /wedding|bride|groom|marriage/i,
@@ -230,13 +232,13 @@ description: "Создайте красивое свадебное видео и
 tags: "свадьба жених невеста брак любовь свадебное видео wedding"
 },
 {
-match: /dance|dancing/i,
-name: "Танцевальное видео",
-description: "Оживите фотографию и превратите её в эффектное танцевальное видео.",
-tags: "танец танцы танцует dancing dance музыка движение"
+match: /dance|dancing|music|singer|singing/i,
+name: "Музыкальное и танцевальное видео",
+description: "Оживите фотографию и превратите её в эффектное музыкальное или танцевальное видео.",
+tags: "танец танцы танцует музыка песня певец dancing dance music"
 },
 {
-match: /movie|cinema|film|hollywood/i,
+match: /movie|cinema|film|hollywood|actor/i,
 name: "В главной роли фильма",
 description: "Превратите свою фотографию в кинематографичное видео и почувствуйте себя главным героем фильма.",
 tags: "фильм кино голливуд актёр актриса герой киношное видео movie cinema"
@@ -248,34 +250,34 @@ description: "Превратите свою фотографию в эффект
 tags: "супергерой герой сила фантастика marvel superhero"
 },
 {
-match: /anime|manga/i,
-name: "Аниме-образ",
-description: "Преобразите фотографию в яркий аниме-стиль.",
-tags: "аниме манга японский мультфильм anime manga"
+match: /anime|manga|cartoon|animation/i,
+name: "Аниме и мультфильм",
+description: "Преобразите фотографию в яркий аниме- или мультяшный стиль.",
+tags: "аниме манга японский мультфильм мультик cartoon anime manga"
 },
 {
-match: /magic|magical|fantasy|fairy/i,
+match: /magic|magical|fantasy|fairy|wizard/i,
 name: "Волшебный мир",
 description: "Погрузитесь в атмосферу волшебства с необычным AI-видео из вашей фотографии.",
 tags: "магия волшебство фантазия сказка фэнтези magic fantasy"
 },
 {
-match: /fashion|model|beauty|glamour/i,
+match: /fashion|model|beauty|glamour|makeup/i,
 name: "Модный образ",
 description: "Создайте стильное видео в образе модели с эффектной атмосферой и красивыми кадрами.",
-tags: "мода модель красота стиль гламур fashion beauty"
+tags: "мода модель красота стиль гламур fashion beauty макияж"
 },
 {
-match: /car|automobile|racing|drive/i,
+match: /car|automobile|racing|drive|vehicle/i,
 name: "Автомобильный стиль",
 description: "Создайте динамичное видео с автомобильной атмосферой и эффектными кадрами.",
 tags: "машина автомобиль авто гонки скорость car racing"
 },
 {
-match: /pet|dog|cat|animal/i,
+match: /pet|dog|cat|animal|puppy|kitten/i,
 name: "Милое видео с питомцем",
 description: "Превратите фотографию любимого питомца в необычное и запоминающееся видео.",
-tags: "кот собака животное питомец кошка pet dog cat"
+tags: "кот собака животное питомец кошка щенок pet dog cat"
 },
 {
 match: /friend|friendship|bestie/i,
@@ -284,7 +286,7 @@ description: "Создайте весёлое и трогательное вид
 tags: "друзья дружба подруга друг лучшие друзья friendship"
 },
 {
-match: /travel|journey|adventure/i,
+match: /travel|journey|adventure|vacation/i,
 name: "Путешествие мечты",
 description: "Создайте атмосферное видео о путешествиях и приключениях из своей фотографии.",
 tags: "путешествие отпуск приключение поездка море горы travel adventure"
@@ -296,17 +298,75 @@ description: "Нежное видео с красивой цветочной а�
 tags: "цветы розы цветочная эстетика сад floral flower rose"
 },
 {
-match: /cyber|robot|futur|technology/i,
+match: /cyber|robot|futur|technology|sci.?fi/i,
 name: "Футуристический образ",
 description: "Откройте мир будущего с необычными цифровыми эффектами.",
 tags: "киберпанк робот технологии будущее фантастика cyber future"
+},
+{
+match: /fire|flame|burn|smoke/i,
+name: "Огненные эффекты",
+description: "Эффектное видео с огнём, пламенем и впечатляющими визуальными эффектами.",
+tags: "огонь пламя дым огненный fire flame"
+},
+{
+match: /water|ocean|sea|underwater/i,
+name: "Водная атмосфера",
+description: "Создайте красивое видео с морской, водной или подводной атмосферой.",
+tags: "вода море океан подводный волны water ocean sea"
+},
+{
+match: /snow|winter|ice|christmas/i,
+name: "Зимняя сказка",
+description: "Преобразите фотографию в волшебную зимнюю историю со снегом и праздничной атмосферой.",
+tags: "зима снег лёд новый год рождество snow winter christmas"
+},
+{
+match: /transform|transformation|change|evolution/i,
+name: "Волшебное превращение",
+description: "Посмотрите, как фотография превращается в необычный новый образ.",
+tags: "превращение трансформация изменение образ transformation"
+},
+{
+match: /portrait|face|selfie|photo/i,
+name: "Оживление фотографии",
+description: "Оживите свою фотографию с помощью AI и получите красивое короткое видео.",
+tags: "фото фотография портрет селфи лицо оживление portrait selfie"
+},
+{
+match: /monster|horror|scary|dark|vampire|zombie/i,
+name: "Мистический образ",
+description: "Создайте необычное видео в мистическом и фантастическом стиле.",
+tags: "ужасы монстр вампир зомби страшный мистика horror monster"
+},
+{
+match: /sport|football|soccer|basketball|boxing/i,
+name: "Спортивный стиль",
+description: "Превратите фотографию в динамичное видео со спортивной атмосферой.",
+tags: "спорт футбол баскетбол бокс спортсмен sport football"
+},
+{
+match: /king|queen|princess|prince|royal|crown/i,
+name: "Королевский образ",
+description: "Преобразите фотографию в роскошный королевский образ.",
+tags: "король королева принцесса принц корона royal king queen"
+},
+{
+match: /food|cooking|chef|kitchen/i,
+name: "Кулинарный стиль",
+description: "Необычное AI-видео с атмосферой кухни и кулинарного искусства.",
+tags: "еда кухня повар готовка кулинария food cooking chef"
 }
 ];
+
+// =====================================
+// НОРМАЛИЗАЦИЯ ПОИСКА
+// =====================================
 
 function normalize(value){
 return String(value || "")
 .toLowerCase()
-.normalize("ё")
+.normalize("NFC")
 .replace(/ё/g, "е")
 .replace(/[’'`]/g, "")
 .replace(/[^a-zа-я0-9]+/gi, " ")
@@ -328,7 +388,7 @@ tags: item.tags
 }
 
 return {
-name: originalName,
+name: originalName || "AI видеошаблон",
 description: originalDescription || "Создайте уникальное AI-видео из своей фотографии.",
 tags: ""
 };
@@ -387,7 +447,6 @@ return;
 }
 
 message.textContent = "Загружено шаблонов: " + allTemplates.length;
-
 applyFilters();
 
 }catch(error){
@@ -405,13 +464,16 @@ const search = normalize(
 document.getElementById("templateSearch").value
 );
 
+const searchWords = search.split(/\s+/).filter(Boolean);
 const sort = document.getElementById("templateSort").value;
 
 filteredTemplates = allTemplates.filter(t => {
 const count = getImageCount(t);
+const text = getSearchText(t);
 
-const searchMatch = !search ||
-getSearchText(t).includes(search);
+const searchMatch = searchWords.every(word =>
+text.includes(word)
+);
 
 const sortMatch =
 sort === "all" ||
@@ -531,7 +593,6 @@ entry.target.pause();
 },{threshold:0.2});
 
 videos.forEach(v => observer.observe(v));
-
 }else{
 videos.forEach(v => v.play().catch(()=>{}));
 }
@@ -548,7 +609,6 @@ const translated = getTranslation(template);
 const count = getImageCount(template);
 
 const selected = document.getElementById("selectedTemplate");
-
 selected.style.display = "block";
 selected.innerHTML = "";
 
@@ -606,7 +666,6 @@ renderTemplates();
 });
 
 document.getElementById("templateSearch").addEventListener("input", applyFilters);
-
 document.getElementById("templateSort").addEventListener("change", applyFilters);
 
 // =====================================
@@ -650,9 +709,9 @@ return;
 }
 
 if(
-photo1.size > 20 * 1024 * 1024 ||
-(getImageCount(selectedTemplate) === 2 && photo2.size > 20 * 1024 * 1024) ||
-receipt.size > 20 * 1024 * 1024
+photo1.size > MAX_FILE_SIZE ||
+(getImageCount(selectedTemplate) === 2 && photo2.size > MAX_FILE_SIZE) ||
+receipt.size > MAX_FILE_SIZE
 ){
 result.textContent = "Размер каждого файла не должен превышать 20 MB.";
 return;
@@ -706,6 +765,7 @@ selectedTemplate = null;
 
 document.getElementById("selectedTemplate").style.display = "none";
 document.getElementById("photo2Block").style.display = "none";
+form.elements.photo2.required = false;
 
 submitButton.textContent = "Сначала выбери шаблон";
 
