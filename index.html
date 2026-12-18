@@ -130,6 +130,78 @@ h1 span{color:#a78bfa}
  cursor:pointer;
 }
 
+/* PIXVERSE TEMPLATES */
+
+.templates-section{
+ padding:45px 7%;
+}
+
+.templates-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+ gap:18px;
+}
+
+.template-card{
+ background:#171725;
+ border:1px solid #29293b;
+ border-radius:16px;
+ overflow:hidden;
+ transition:.2s;
+}
+
+.template-card:hover{
+ border-color:#a78bfa;
+ transform:translateY(-3px);
+}
+
+.template-preview{
+ width:100%;
+ aspect-ratio:9/16;
+ max-height:320px;
+ background:#242034;
+ object-fit:cover;
+ display:block;
+}
+
+.template-info{
+ padding:15px;
+}
+
+.template-info h3{
+ font-size:16px;
+ margin-bottom:8px;
+}
+
+.template-info p{
+ color:#aaa;
+ font-size:13px;
+ line-height:1.5;
+}
+
+.template-info button{
+ width:100%;
+ margin-top:14px;
+ padding:11px;
+ border:0;
+ border-radius:9px;
+ background:#8b5cf6;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.template-info button:hover{
+ background:#7c3aed;
+}
+
+#templatesMessage{
+ text-align:center;
+ color:#aaa;
+ padding:25px 10px;
+ line-height:1.6;
+}
+
 .steps{
  max-width:650px;
  margin:auto;
@@ -196,6 +268,17 @@ h1 span{color:#a78bfa}
  cursor:not-allowed;
 }
 
+#selectedTemplate{
+ display:none;
+ margin-top:12px;
+ padding:12px;
+ border:1px solid #8b5cf6;
+ border-radius:10px;
+ color:#d8b4fe;
+ font-size:14px;
+ line-height:1.5;
+}
+
 #orderMessage{
  margin-top:15px;
  color:#c4b5fd;
@@ -216,7 +299,7 @@ footer{
  .logo{font-size:20px}
  nav a{margin-left:10px;font-size:12px}
  .hero{padding:50px 5% 35px}
- .section{padding:35px 5%}
+ .section,.templates-section{padding:35px 5%}
  .order-section{margin:35px 5%;padding:20px}
 }
 </style>
@@ -228,6 +311,7 @@ footer{
  <div class="logo">DREAMIX<span> STUDIO</span></div>
  <nav>
   <a href="#services">Услуги</a>
+  <a href="#templates">Шаблоны</a>
   <a href="#how">Как это работает?</a>
  </nav>
 </header>
@@ -290,6 +374,21 @@ footer{
  </div>
 </section>
 
+<!-- PIXVERSE ШАБЛОНДОРУ -->
+
+<section class="templates-section" id="templates">
+ <h2>✨ AI видеошаблоны</h2>
+ <p class="sub">
+ Выбери понравившийся эффект для своего видео
+ </p>
+
+ <div id="templatesMessage">
+  ⏳ Загружаем видеошаблоны...
+ </div>
+
+ <div class="templates-grid" id="templatesGrid"></div>
+</section>
+
 <section class="section" id="how">
  <h2>Как это работает?</h2>
  <p class="sub">Всего три простых шага</p>
@@ -297,24 +396,27 @@ footer{
  <div class="steps">
   1. 🎨 Выбери видеошаблон.<br>
   2. 📸 Загрузи фотографию и добавь текст поздравления.<br>
-  3. ✨ Искусственный интеллект создаст твоё видео.
+  3. ✨ Отправь заказ, и мы свяжемся с тобой.
  </div>
 </section>
 
-<section class="order-section">
+<section class="order-section" id="order">
  <h2>🎬 Закажи своё видео</h2>
  <p>Создай уникальное видео с помощью AI</p>
+
+ <div id="selectedTemplate"></div>
 
  <form id="dreamixOrder">
 
   <label>Выберите тип видео</label>
   <select name="videoType" required>
    <option value="">Выберите вариант</option>
-<option value="День рождения — 199 сом">День рождения — 199 сом (15 сек.)</option>
-<option value="Киногерой — 199 сом">Киногерой — 199 сом (15 сек.)</option>
-<option value="Романтика — 349 сом">Романтика — 349 сом (20 сек.)</option>
-<option value="Юмор — 199 сом">Юмор — 199 сом (15 сек.)</option>
-<option value="Персональное поздравление — 199 сом">Персональное поздравление — 199 сом (15 сек.)</option>
+   <option value="День рождения — 199 сом">День рождения — 199 сом (15 сек.)</option>
+   <option value="Киногерой — 199 сом">Киногерой — 199 сом (15 сек.)</option>
+   <option value="Романтика — 349 сом">Романтика — 349 сом (20 сек.)</option>
+   <option value="Юмор — 199 сом">Юмор — 199 сом (15 сек.)</option>
+   <option value="Персональное поздравление — 199 сом">Персональное поздравление — 199 сом (15 сек.)</option>
+   <option value="PixVerse видеошаблон">PixVerse видеошаблон</option>
   </select>
 
   <label>Загрузите фотографию</label>
@@ -362,6 +464,8 @@ footer{
 <script>
 const API_URL = "https://dremix-api.aibekbeishembekuulu.workers.dev";
 
+let selectedPixVerseTemplate = null;
+
 function choose(type){
 
  const types = {
@@ -377,10 +481,162 @@ function choose(type){
 
  select.value = types[type] || "";
 
+ selectedPixVerseTemplate = null;
+
+ document.getElementById("selectedTemplate").style.display = "none";
+
  document.querySelector(".order-section").scrollIntoView({
   behavior:"smooth"
  });
 }
+
+// PIXVERSE ШАБЛОНДОРУН ЖҮКТӨӨ
+
+async function loadPixVerseTemplates(){
+
+ const message = document.getElementById("templatesMessage");
+ const grid = document.getElementById("templatesGrid");
+
+ try{
+
+  const response = await fetch(API_URL + "/templates",{
+   method:"GET"
+  });
+
+  const data = await response.json();
+
+  if(!response.ok || !data.success){
+   throw new Error(data.message || "Не удалось загрузить шаблоны");
+  }
+
+  const templates = data.templates || [];
+
+  if(templates.length === 0){
+   message.textContent = "Пока нет доступных видеошаблонов.";
+   return;
+  }
+
+  message.textContent = "";
+
+  templates.forEach(function(template){
+
+   const card = document.createElement("div");
+   card.className = "template-card";
+
+   const title =
+    template.display_name ||
+    template.name ||
+    "AI видеошаблон";
+
+   const description =
+    template.display_prompt ||
+    "Создай уникальное видео с этим эффектом.";
+
+   const templateId = template.template_id;
+
+   const previewUrl = template.thumbnail_video_url;
+
+   if(previewUrl){
+    const video = document.createElement("video");
+    video.className = "template-preview";
+    video.src = previewUrl;
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    card.appendChild(video);
+   }else{
+    const preview = document.createElement("div");
+    preview.className = "template-preview";
+    preview.style.display = "flex";
+    preview.style.alignItems = "center";
+    preview.style.justifyContent = "center";
+    preview.style.fontSize = "55px";
+    preview.textContent = "🎬";
+    card.appendChild(preview);
+   }
+
+   const info = document.createElement("div");
+   info.className = "template-info";
+
+   const heading = document.createElement("h3");
+   heading.textContent = title;
+
+   const descriptionText = document.createElement("p");
+   descriptionText.textContent = description;
+
+   const button = document.createElement("button");
+   button.type = "button";
+   button.textContent = "Выбрать шаблон";
+
+   button.addEventListener("click",function(){
+    selectPixVerseTemplate(templateId,title);
+   });
+
+   info.appendChild(heading);
+   info.appendChild(descriptionText);
+   info.appendChild(button);
+
+   card.appendChild(info);
+   grid.appendChild(card);
+
+  });
+
+ }catch(error){
+
+  console.error("PixVerse templates error:",error);
+
+  message.textContent =
+   "Не удалось загрузить шаблоны. Попробуйте обновить страницу.";
+
+ }
+}
+
+// ШАБЛОНДУ ТАНДОО
+
+function selectPixVerseTemplate(templateId,title){
+
+ if(!templateId){
+  alert("Не удалось определить ID шаблона.");
+  return;
+ }
+
+ selectedPixVerseTemplate = {
+  id:String(templateId),
+  name:String(title)
+ };
+
+ const select = document.querySelector(
+  '#dreamixOrder select[name="videoType"]'
+ );
+
+ select.value = "PixVerse видеошаблон";
+
+ const selectedBox = document.getElementById("selectedTemplate");
+
+ selectedBox.style.display = "block";
+ selectedBox.textContent =
+  "✅ Выбран шаблон: " + title;
+
+ const messageField = document.querySelector(
+  '#dreamixOrder textarea[name="message"]'
+ );
+
+ const templateNote =
+  "Выбран PixVerse шаблон: " + title +
+  "\nID шаблона: " + templateId;
+
+ messageField.value = templateNote;
+
+ document.querySelector(".order-section").scrollIntoView({
+  behavior:"smooth"
+ });
+
+}
+
+// ЗАКАЗ ЖӨНӨТҮҮ
+
 document.getElementById("dreamixOrder").addEventListener(
  "submit",
  async function(e){
@@ -399,9 +655,23 @@ document.getElementById("dreamixOrder").addEventListener(
 
   try{
 
+   const formData = new FormData(form);
+
+   if(selectedPixVerseTemplate){
+    formData.set(
+     "message",
+     "Выбран PixVerse шаблон: " +
+     selectedPixVerseTemplate.name +
+     "\nID шаблона: " +
+     selectedPixVerseTemplate.id +
+     "\n\n" +
+     (form.querySelector('[name="message"]').value || "")
+    );
+   }
+
    const response = await fetch(API_URL + "/order",{
     method:"POST",
-    body:new FormData(form)
+    body:formData
    });
 
    const data = await response.json();
@@ -415,18 +685,28 @@ document.getElementById("dreamixOrder").addEventListener(
 
    form.reset();
 
+   selectedPixVerseTemplate = null;
+
+   document.getElementById("selectedTemplate").style.display = "none";
+
   }catch(error){
 
    result.textContent =
     "❌ " + (error.message || "Ошибка соединения. Попробуйте ещё раз.");
 
   }finally{
+
    button.disabled = false;
    button.textContent = "Отправить заказ";
 
   }
  }
 );
+
+// ШАБЛОНДОРДУ САЙТ АЧЫЛГАНДА ЖҮКТӨӨ
+
+loadPixVerseTemplates();
+
 </script>
 
 </body>
