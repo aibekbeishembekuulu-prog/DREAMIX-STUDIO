@@ -4,224 +4,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DREAMIX STUDIO — AI Video Magic</title>
-<meta name="description" content="Создавайте уникальные AI-видео и персональные поздравления из своих фотографий.">
+<meta name="description" content="Создавайте уникальные AI-видео из своих фотографий.">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
- font-family:Arial,sans-serif;
- background:#0b0b13;
- color:white;
-}
-
-header{
- padding:22px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-
+body{font-family:Arial,sans-serif;background:#0b0b13;color:white}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:25px;font-weight:900;letter-spacing:2px}
 .logo span{color:#a78bfa}
-
-nav a{
- color:#ddd;text-decoration:none;
- margin-left:20px;font-size:14px;
-}
-
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
 .hero{padding:65px 7% 45px;text-align:center}
 .tag{color:#c4b5fd;font-size:13px;letter-spacing:3px}
-
-h1{
- font-size:clamp(38px,7vw,68px);
- margin:22px 0;line-height:1.08;
-}
+h1{font-size:clamp(38px,7vw,68px);margin:22px 0;line-height:1.08}
 h1 span{color:#a78bfa}
-
-.hero p{
- color:#aaa;max-width:580px;
- margin:auto;line-height:1.7;
-}
-
-.btn{
- display:inline-block;background:#8b5cf6;
- color:white;padding:16px 28px;
- border-radius:12px;text-decoration:none;
- font-weight:bold;margin-top:28px;
-}
-
-.section{padding:45px 7%}
-.section h2,.templates-section h2{
- text-align:center;font-size:30px;margin-bottom:12px;
-}
+.hero p{color:#aaa;max-width:580px;margin:auto;line-height:1.7}
+.btn{display:inline-block;background:#8b5cf6;color:white;padding:16px 28px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:28px}
+.section,.templates-section{padding:45px 7%}
+.section h2,.templates-section h2{text-align:center;font-size:30px;margin-bottom:12px}
 .sub{text-align:center;color:#999;margin-bottom:30px}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:18px;
-}
-
-.item{
- background:#171725;border:1px solid #29293b;
- border-radius:18px;padding:24px;transition:.2s;
-}
-.item:hover{border-color:#a78bfa;transform:translateY(-4px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.item{background:#171725;border:1px solid #29293b;border-radius:18px;padding:24px}
 .emoji{font-size:35px;margin-bottom:15px}
 .item h3{margin-bottom:10px}
 .item p{color:#aaa;font-size:14px;line-height:1.6}
-.item button{
- margin-top:18px;background:#8b5cf6;border:0;
- color:white;padding:11px 17px;border-radius:9px;
- cursor:pointer;
+.template-tools{max-width:850px;margin:0 auto 25px;display:grid;grid-template-columns:1fr 180px;gap:12px}
+.template-tools input,.template-tools select,
+.order-section input,.order-section select,.order-section textarea{
+width:100%;padding:14px;border:1px solid #514768;border-radius:10px;
+background:#242034;color:white;font-size:15px
 }
-
-/* PIXVERSE */
-
-.templates-section{padding:45px 7%}
-
-.template-tools{
- max-width:850px;margin:0 auto 25px;
- display:grid;grid-template-columns:1fr 180px;
- gap:12px;
-}
-
-.template-tools input,
-.template-tools select{
- width:100%;padding:14px;
- border:1px solid #514768;border-radius:10px;
- background:#171725;color:white;font-size:15px;
-}
-
-.templates-grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
- gap:18px;
-}
-
-.template-card{
- background:#171725;border:1px solid #29293b;
- border-radius:16px;overflow:hidden;transition:.2s;
-}
+.templates-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.template-card{background:#171725;border:1px solid #29293b;border-radius:16px;overflow:hidden;transition:.2s}
 .template-card:hover{border-color:#a78bfa;transform:translateY(-3px)}
-
-.template-preview{
- width:100%;aspect-ratio:9/16;
- max-height:320px;background:#242034;
- object-fit:cover;display:block;
-}
-
+.template-preview{width:100%;aspect-ratio:9/16;max-height:320px;background:#242034;object-fit:cover;display:block}
 .template-info{padding:15px}
 .template-info h3{font-size:16px;margin-bottom:8px}
 .template-info p{color:#aaa;font-size:13px;line-height:1.5}
-
-.template-info button{
- width:100%;margin-top:14px;padding:11px;
- border:0;border-radius:9px;
- background:#8b5cf6;color:white;
- font-weight:bold;cursor:pointer;
+.template-price{color:#c4b5fd!important;font-size:18px!important;font-weight:bold;margin-top:10px}
+.template-info button,.order-section button{
+width:100%;margin-top:14px;padding:12px;border:0;border-radius:9px;
+background:#8b5cf6;color:white;font-weight:bold;cursor:pointer
 }
-.template-info button:hover{background:#7c3aed}
-.template-info button:disabled{
- background:#484052;cursor:not-allowed;opacity:.7;
-}
-
-#templatesMessage{
- text-align:center;color:#aaa;padding:25px 10px;
- line-height:1.6;
-}
-
-.pagination{
- display:flex;justify-content:center;
- align-items:center;gap:15px;margin-top:25px;
-}
-
-.pagination button{
- background:#29213c;color:white;
- border:1px solid #514768;
- border-radius:9px;padding:11px 18px;
- cursor:pointer;
-}
-.pagination button:disabled{opacity:.35;cursor:not-allowed}
+.template-info button:disabled,.order-section button:disabled{opacity:.5;cursor:not-allowed}
+#templatesMessage{text-align:center;color:#aaa;padding:25px 10px;line-height:1.6}
+.pagination{display:flex;justify-content:center;align-items:center;gap:15px;margin-top:25px}
+.pagination button{background:#29213c;color:white;border:1px solid #514768;border-radius:9px;padding:11px 18px;cursor:pointer}
+.pagination button:disabled{opacity:.35}
 #pageInfo{color:#aaa;font-size:14px}
-
-.steps{
- max-width:650px;margin:auto;color:#ccc;line-height:2;
-}
-
-/* ORDER */
-
-.order-section{
- max-width:520px;margin:45px auto;
- padding:24px;background:#171525;
- border:1px solid #39304f;border-radius:20px;
- color:white;
-}
-
+.steps{max-width:650px;margin:auto;color:#ccc;line-height:2}
+.order-section{max-width:540px;margin:45px auto;padding:24px;background:#171525;border:1px solid #39304f;border-radius:20px;color:white}
 .order-section h2{text-align:center;margin-bottom:10px}
-.order-section p{text-align:center;color:#b9b2ca}
-
-.order-section label{
- display:block;margin:16px 0 7px;
-}
-
-.order-section input,
-.order-section select,
-.order-section textarea{
- width:100%;padding:13px;
- border:1px solid #514768;border-radius:10px;
- background:#242034;color:white;font-size:15px;
-}
-
-.order-section input[type="file"]{font-size:13px}
-
-.order-section button{
- width:100%;margin-top:22px;padding:15px;
- border:none;border-radius:12px;
- background:#8b5cf6;color:white;
- font-size:17px;font-weight:bold;cursor:pointer;
-}
-
-.order-section button:disabled{opacity:.5;cursor:not-allowed}
-
-#selectedTemplate{
- display:none;margin-top:12px;padding:12px;
- border:1px solid #8b5cf6;border-radius:10px;
- color:#d8b4fe;font-size:14px;line-height:1.5;
- overflow-wrap:anywhere;
-}
-
-#templateInputs{
- display:none;margin-top:15px;padding:14px;
- background:#211b32;border:1px solid #514768;
- border-radius:12px;
-}
-
-#templateInputs .hint{
- color:#aaa;font-size:12px;line-height:1.5;
- margin-top:8px;
-}
-
-#orderMessage{
- margin-top:15px;color:#c4b5fd;
- text-align:center;line-height:1.5;
- overflow-wrap:anywhere;
-}
-
-footer{
- text-align:center;padding:35px;
- color:#777;border-top:1px solid #252536;
-}
-
+.order-section>p{text-align:center;color:#b9b2ca;line-height:1.6}
+.order-section label{display:block;margin:16px 0 7px}
+.order-section input[type=file]{font-size:13px}
+.order-section button{margin-top:22px;padding:15px;font-size:17px}
+#selectedTemplate{display:none;margin-top:15px;padding:14px;border:1px solid #8b5cf6;border-radius:10px;color:#d8b4fe;line-height:1.7;overflow-wrap:anywhere}
+#paymentInfo{margin-top:15px;padding:15px;background:#211b32;border:1px solid #514768;border-radius:12px;line-height:1.8}
+#paymentInfo strong{color:#c4b5fd}
+#orderMessage{margin-top:15px;color:#c4b5fd;text-align:center;line-height:1.6;overflow-wrap:anywhere}
+.hint{color:#999;font-size:12px;line-height:1.6;margin-top:7px}
+footer{text-align:center;padding:35px;color:#777;border-top:1px solid #252536}
 @media(max-width:600px){
- header{padding:18px 5%}
- .logo{font-size:20px}
- nav a{margin-left:9px;font-size:12px}
- .hero{padding:50px 5% 35px}
- .section,.templates-section{padding:35px 5%}
- .order-section{margin:35px 5%;padding:20px}
- .template-tools{grid-template-columns:1fr}
+header{padding:18px 5%}
+.logo{font-size:19px}
+nav a{margin-left:8px;font-size:12px}
+.hero{padding:50px 5% 35px}
+.section,.templates-section{padding:35px 5%}
+.order-section{margin:35px 5%;padding:20px}
+.template-tools{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -229,782 +79,456 @@ footer{
 <body>
 
 <header>
- <div class="logo">DREAMIX<span> STUDIO</span></div>
- <nav>
-  <a href="#services">Услуги</a>
-  <a href="#templates">Шаблоны</a>
-  <a href="#how">Как это работает?</a>
- </nav>
+<div class="logo">DREAMIX<span> STUDIO</span></div>
+<nav>
+<a href="#templates">Шаблоны</a>
+<a href="#how">Как заказать?</a>
+</nav>
 </header>
 
 <section class="hero">
- <div class="tag">✨ AI VIDEO CREATION STUDIO</div>
- <h1>Преврати свою мечту <span>в видео!</span></h1>
- <p>
- Загрузи фотографию, выбери понравившийся стиль
- и создай уникальное персональное видео.
- </p>
- <a class="btn" href="#services">🎬 Создать видео</a>
-</section>
-
-<section class="section" id="services">
- <h2>Выбери своё видео</h2>
- <p class="sub">Создадим особенное видео специально для тебя</p>
-
- <div class="grid">
-
-  <div class="item">
-   <div class="emoji">🎂</div>
-   <h3>День рождения</h3>
-   <p>Яркое персональное поздравление с фотографией, пожеланиями и красивыми эффектами.</p>
-   <p><strong>15 секунд</strong></p>
-   <h3 style="color:#a78bfa">199 сом</h3>
-   <button type="button" onclick="choose('День рождения')">Выбрать</button>
-  </div>
-
-  <div class="item">
-   <div class="emoji">🎬</div>
-   <h3>Киногерой</h3>
-   <p>Преврати свою фотографию в эффектную кинематографическую сцену.</p>
-   <p><strong>15 секунд</strong></p>
-   <h3 style="color:#a78bfa">199 сом</h3>
-   <button type="button" onclick="choose('Киногерой')">Выбрать</button>
-  </div>
-
-  <div class="item">
-   <div class="emoji">❤️</div>
-   <h3>Романтика</h3>
-   <p>Красивое романтическое видео с атмосферой любви и индивидуальным пожеланием.</p>
-   <p><strong>20 секунд</strong></p>
-   <h3 style="color:#a78bfa">349 сом</h3>
-   <button type="button" onclick="choose('Романтика')">Выбрать</button>
-  </div>
-
-  <div class="item">
-   <div class="emoji">😂</div>
-   <h3>Юмор</h3>
-   <p>Необычное смешное видео с твоим участием и яркими эффектами.</p>
-   <p><strong>15 секунд</strong></p>
-   <h3 style="color:#a78bfa">199 сом</h3>
-   <button type="button" onclick="choose('Юмор')">Выбрать</button>
-  </div>
-
- </div>
+<div class="tag">✨ AI VIDEO CREATION STUDIO</div>
+<h1>Преврати свою мечту <span>в видео!</span></h1>
+<p>Выбери AI-шаблон, загрузи фотографию и получи уникальное видео.</p>
+<a class="btn" href="#templates">🎬 Выбрать видео</a>
 </section>
 
 <section class="templates-section" id="templates">
- <h2>✨ AI видеошаблоны</h2>
- <p class="sub">Выбери понравившийся эффект для своего видео</p>
+<h2>✨ AI видеошаблоны</h2>
+<p class="sub">597+ эффектов из каталога PixVerse. Выбери свой!</p>
 
- <div class="template-tools">
-  <input id="templateSearch" type="search"
-   placeholder="🔍 Поиск шаблона..." autocomplete="off">
+<div class="template-tools">
+<input id="templateSearch" type="search" placeholder="🔍 Поиск шаблона..." autocomplete="off">
+<select id="templateSort">
+<option value="all">Все шаблоны</option>
+<option value="one">С одной фотографией</option>
+<option value="two">С двумя фотографиями</option>
+</select>
+</div>
 
-  <select id="templateSort">
-   <option value="all">Все шаблоны</option>
-   <option value="one">С одной фотографией</option>
-   <option value="two">С двумя фотографиями</option>
-   <option value="text">С текстовым полем</option>
-  </select>
- </div>
+<div id="templatesMessage">⏳ Загружаем видеошаблоны...</div>
+<div class="templates-grid" id="templatesGrid"></div>
 
- <div id="templatesMessage">⏳ Загружаем видеошаблоны...</div>
- <div class="templates-grid" id="templatesGrid"></div>
-
- <div class="pagination" id="pagination" style="display:none">
-  <button type="button" id="prevPage">← Назад</button>
-  <span id="pageInfo">1 / 1</span>
-  <button type="button" id="nextPage">Вперёд →</button>
- </div>
+<div class="pagination" id="pagination" style="display:none">
+<button type="button" id="prevPage">← Назад</button>
+<span id="pageInfo">1 / 1</span>
+<button type="button" id="nextPage">Вперёд →</button>
+</div>
 </section>
 
 <section class="section" id="how">
- <h2>Как это работает?</h2>
- <p class="sub">Всего три простых шага</p>
- <div class="steps">
-  1. 🎨 Выбери видеошаблон.<br>
-  2. 📸 Загрузи фотографию и добавь текст, если требуется.<br>
-  3. ✨ Отправь заказ, и мы свяжемся с тобой.
- </div>
+<h2>Как это работает?</h2>
+<p class="sub">Всего четыре простых шага</p>
+<div class="steps">
+1. 🎨 Выбери видеошаблон.<br>
+2. 📸 Загрузи одну или две фотографии.<br>
+3. 💳 Оплати заказ и загрузи чек.<br>
+4. ✨ После подтверждения оплаты AI создаст твоё видео.
+</div>
 </section>
 
 <section class="order-section" id="order">
- <h2>🎬 Закажи своё видео</h2>
- <p>Создай уникальное видео с помощью AI</p>
+<h2>🎬 Оформление заказа</h2>
+<p>Заполни данные и отправь заказ</p>
 
- <div id="selectedTemplate"></div>
+<div id="selectedTemplate">Сначала выбери шаблон.</div>
 
- <form id="dreamixOrder">
+<div id="paymentInfo">
+<strong>💳 Реквизиты для оплаты</strong><br>
+MBANK / O!Деньги<br>
+<strong id="paymentPhone">996702263388</strong><br>
+<small>Оплати указанную сумму и приложи чек ниже.</small>
+</div>
 
-  <label>Выберите тип видео</label>
-  <select name="videoType" required>
-   <option value="">Выберите вариант</option>
-   <option value="День рождения — 199 сом">День рождения — 199 сом (15 сек.)</option>
-   <option value="Киногерой — 199 сом">Киногерой — 199 сом (15 сек.)</option>
-   <option value="Романтика — 349 сом">Романтика — 349 сом (20 сек.)</option>
-   <option value="Юмор — 199 сом">Юмор — 199 сом (15 сек.)</option>
-   <option value="Персональное поздравление — 199 сом">Персональное поздравление — 199 сом (15 сек.)</option>
-   <option value="PixVerse видеошаблон">PixVerse видеошаблон</option>
-  </select>
+<form id="dreamixOrder">
 
-  <div id="photo1Block">
-   <label id="photo1Label">Загрузите фотографию</label>
-   <input type="file" name="photo"
-    accept="image/jpeg,image/png,image/webp" required>
-  </div>
+<label>Ваш Telegram ID (обязательно)</label>
+<input type="text" name="userId" inputmode="numeric" pattern="[0-9]+" placeholder="Например: 123456789" required>
+<p class="hint">Укажи числовой Telegram ID. Без него бот не сможет отправить тебе готовое видео.</p>
 
-  <div id="photo2Block">
-   <label id="photo2Label">Дополнительная фотография (необязательно)</label>
-   <input type="file" name="photo2"
-    accept="image/jpeg,image/png,image/webp">
-  </div>
+<label>Ваш телефон или Telegram</label>
+<input type="text" name="contact" placeholder="+996... или @username" required>
 
-  <div id="templateInputs"></div>
+<label>Способ оплаты</label>
+<select name="paymentMethod" required>
+<option value="">Выберите способ оплаты</option>
+<option value="MBANK">MBANK</option>
+<option value="O!Деньги">O!Деньги</option>
+</select>
 
-  <label>Текст или пожелание</label>
-  <textarea name="message" rows="4"
-   placeholder="Напишите, каким должно быть видео..."></textarea>
+<label>Первая фотография</label>
+<input type="file" name="photo1" accept="image/jpeg,image/png,image/webp" required>
+<p class="hint">JPG, PNG или WEBP. Максимум 20 MB.</p>
 
-  <label>Ваш Telegram или телефон</label>
-  <input type="text" name="contact"
-   placeholder="@username или +996..." required>
+<div id="photo2Block" style="display:none">
+<label>Вторая фотография</label>
+<input type="file" name="photo2" accept="image/jpeg,image/png,image/webp">
+<p class="hint">Для выбранного шаблона требуются две фотографии.</p>
+</div>
 
-  <button type="submit" id="submitOrder">Отправить заказ</button>
-  <div id="orderMessage" role="status" aria-live="polite"></div>
+<label>Чек об оплате</label>
+<input type="file" name="receipt" accept="image/*,.pdf" required>
+<p class="hint">Загрузи скриншот или PDF подтверждения оплаты.</p>
 
- </form>
+<label>Дополнительное пожелание (необязательно)</label>
+<textarea name="message" rows="3" placeholder="Напиши пожелание..."></textarea>
+
+<button type="submit" id="submitOrder" disabled>Сначала выбери шаблон</button>
+<div id="orderMessage" role="status" aria-live="polite"></div>
+
+</form>
 </section>
 
 <footer>
- DREAMIX STUDIO © 2026<br>
- <small>Создаём незабываемые моменты с помощью AI</small>
+DREAMIX STUDIO © 2026<br>
+<small>Создаём незабываемые моменты с помощью AI</small>
 </footer>
 
 <script>
 const API_URL = "https://dremix-api.aibekbeishembekuulu.workers.dev";
-
 const PAGE_SIZE = 20;
 
 let allTemplates = [];
 let filteredTemplates = [];
 let currentPage = 1;
-let selectedPixVerseTemplate = null;
+let selectedTemplate = null;
 
 const grid = document.getElementById("templatesGrid");
 const message = document.getElementById("templatesMessage");
 const pagination = document.getElementById("pagination");
 
-function choose(type){
+const form = document.getElementById("dreamixOrder");
+const submitButton = document.getElementById("submitOrder");
 
- const types = {
-  "Романтика":"Романтика — 349 сом",
-  "День рождения":"День рождения — 199 сом",
-  "Киногерой":"Киногерой — 199 сом",
-  "Юмор":"Юмор — 199 сом"
- };
-
- const select = document.querySelector(
-  '#dreamixOrder select[name="videoType"]'
- );
-
- select.value = types[type] || "";
-
- selectedPixVerseTemplate = null;
- clearTemplateSelection();
-
- document.querySelector(".order-section").scrollIntoView({
-  behavior:"smooth"
- });
+function money(value){
+return Number(value || 0).toLocaleString("ru-RU");
 }
 
-// Получение информации о входных данных шаблона
-
-function getTemplateInputs(template){
-
- const inputs = Array.isArray(template.input_limit)
-  ? template.input_limit : [];
-
- const imageInputs = inputs.filter(
-  item => item.content_type === "image"
- );
-
- const textInputs = inputs.filter(
-  item => item.content_type === "text"
- );
-
- let imageCount = imageInputs.length;
-
- if(imageCount === 0 && Number(template.canvas_image_count) > 0){
-  imageCount = Number(template.canvas_image_count);
- }
-
- return {
-  imageInputs,
-  textInputs,
-  imageCount
- };
+function getImageCount(template){
+return Number(template.imageCount || 1);
 }
 
-// Загрузка шаблонов
+async function loadTemplates(){
+message.textContent = "⏳ Загружаем шаблоны...";
+grid.innerHTML = "";
 
-async function loadPixVerseTemplates(){
+try{
+const response = await fetch(API_URL + "/templates");
+const data = await response.json();
 
- message.textContent = "⏳ Загружаем видеошаблоны...";
- grid.innerHTML = "";
- pagination.style.display = "none";
-
- try{
-
-  const response = await fetch(API_URL + "/templates?type=1");
-
-  const data = await response.json();
-
-  if(!response.ok || !data.success){
-   throw new Error(data.message || "Не удалось загрузить шаблоны");
-  }
-
-  allTemplates = Array.isArray(data.templates)
-   ? data.templates : [];
-
-  if(!allTemplates.length){
-   message.textContent = "Пока нет доступных видеошаблонов.";
-   return;
-  }
-
-  message.textContent =
-   "Загружено шаблонов: " + allTemplates.length;
-
-  applyTemplateFilters();
-
- }catch(error){
-
-  console.error("PixVerse templates error:",error);
-
-  message.textContent =
-   "❌ Не удалось загрузить шаблоны. Попробуйте обновить страницу.";
-
- }
+if(!response.ok || !data.success){
+throw new Error(data.message || "Ошибка загрузки");
 }
 
-// Поиск и фильтрация
+allTemplates = (data.templates || []).filter(t =>
+t.supported && Number(t.price) > 0
+);
 
-function applyTemplateFilters(){
+document.getElementById("paymentPhone").textContent =
+data.paymentPhone || "996702263388";
 
- const search = document.getElementById("templateSearch")
-  .value.trim().toLowerCase();
+if(!allTemplates.length){
+message.textContent = "Шаблоны пока недоступны.";
+return;
+}
 
- const sort = document.getElementById("templateSort").value;
+message.textContent = "Загружено шаблонов: " + allTemplates.length;
+applyFilters();
 
- filteredTemplates = allTemplates.filter(template => {
+}catch(error){
+console.error(error);
+message.textContent = "❌ Не удалось загрузить шаблоны: " + error.message;
+}
+}
 
-  const title = (
-   template.display_name || template.name || ""
-  ).toLowerCase();
+function applyFilters(){
+const search = document.getElementById("templateSearch").value.trim().toLowerCase();
+const sort = document.getElementById("templateSort").value;
 
-  const description = (
-   template.display_prompt || ""
-  ).toLowerCase();
+filteredTemplates = allTemplates.filter(t => {
+const title = String(t.name || "").toLowerCase();
+const description = String(t.description || "").toLowerCase();
+const count = getImageCount(t);
 
-  const matchesSearch =
-   title.includes(search) || description.includes(search);
+const searchMatch = title.includes(search) || description.includes(search);
+const sortMatch = sort === "all" ||
+(sort === "one" && count === 1) ||
+(sort === "two" && count === 2);
 
-  const requirements = getTemplateInputs(template);
+return searchMatch && sortMatch;
+});
 
-  let matchesSort = true;
-
-  if(sort === "one"){
-   matchesSort = requirements.imageCount === 1;
-  }
-
-  if(sort === "two"){
-   matchesSort = requirements.imageCount === 2;
-  }
-
-  if(sort === "text"){
-   matchesSort = requirements.textInputs.length > 0;
-  }
-
-  return matchesSearch && matchesSort;
-
- });
-
- currentPage = 1;
- renderTemplates();
+currentPage = 1;
+renderTemplates();
 }
 
 function renderTemplates(){
+grid.innerHTML = "";
 
- grid.innerHTML = "";
-
- if(!filteredTemplates.length){
-  message.textContent = "По вашему запросу шаблоны не найдены.";
-  pagination.style.display = "none";
-  return;
- }
-
- const totalPages = Math.ceil(filteredTemplates.length / PAGE_SIZE);
-
- if(currentPage > totalPages) currentPage = totalPages;
-
- const start = (currentPage - 1) * PAGE_SIZE;
- const pageTemplates = filteredTemplates.slice(
-  start,start + PAGE_SIZE
- );
-
- message.textContent =
-  "Найдено шаблонов: " + filteredTemplates.length;
-
- pageTemplates.forEach(template => {
-
-  const card = document.createElement("div");
-  card.className = "template-card";
-
-  const title =
-   template.display_name || template.name || "AI видеошаблон";
-
-  const description =
-   template.display_prompt ||
-   "Создай уникальное видео с этим эффектом.";
-
-  const templateId = template.template_id;
-  const requirements = getTemplateInputs(template);
-
-  const previewUrl = template.thumbnail_video_url;
-
-  if(previewUrl){
-
-   const video = document.createElement("video");
-   video.className = "template-preview";
-   video.src = previewUrl;
-   video.muted = true;
-   video.loop = true;
-   video.playsInline = true;
-   video.preload = "none";
-   video.setAttribute("playsinline","");
-   video.setAttribute("webkit-playsinline","");
-
-   card.appendChild(video);
-
-  }else{
-
-   const preview = document.createElement("div");
-   preview.className = "template-preview";
-   preview.style.display = "flex";
-   preview.style.alignItems = "center";
-   preview.style.justifyContent = "center";
-   preview.style.fontSize = "55px";
-   preview.textContent = "🎬";
-
-   card.appendChild(preview);
-
-  }
-
-  const info = document.createElement("div");
-  info.className = "template-info";
-
-  const heading = document.createElement("h3");
-  heading.textContent = title;
-
-  const descriptionText = document.createElement("p");
-  descriptionText.textContent = description;
-
-  const details = document.createElement("p");
-  details.style.marginTop = "9px";
-
-  if(requirements.imageCount > 2){
-   details.textContent =
-    "📸 Требуется фотографий: " + requirements.imageCount +
-    ". Пока не поддерживается.";
-  }else{
-   details.textContent =
-    "📸 Фотографий: " + requirements.imageCount +
-    (requirements.textInputs.length ? " · ✏️ Есть текстовое поле" : "");
-  }
-
-  const button = document.createElement("button");
-  button.type = "button";
-
-  const supported = requirements.imageCount <= 2;
-
-  button.textContent = supported
-   ? "Выбрать шаблон"
-   : "Пока недоступен";
-
-  button.disabled = !supported;
-
-  button.addEventListener("click",function(){
-
-   selectPixVerseTemplate(template);
-
-  });
-
-  info.appendChild(heading);
-  info.appendChild(descriptionText);
-  info.appendChild(details);
-  info.appendChild(button);
-
-  card.appendChild(info);
-  grid.appendChild(card);
-
- });
-
- pagination.style.display = totalPages > 1 ? "flex" : "none";
-
- document.getElementById("pageInfo").textContent =
-  currentPage + " / " + totalPages;
-
- document.getElementById("prevPage").disabled =
-  currentPage <= 1;
-
- document.getElementById("nextPage").disabled =
-  currentPage >= totalPages;
-
- // Видео запускаются только у видимых карточек
-
- const videos = grid.querySelectorAll("video");
-
- if("IntersectionObserver" in window){
-
-  const observer = new IntersectionObserver(entries => {
-
-   entries.forEach(entry => {
-
-    const video = entry.target;
-
-    if(entry.isIntersecting){
-     video.play().catch(()=>{});
-    }else{
-     video.pause();
-    }
-
-   });
-
-  },{threshold:0.25});
-
-  videos.forEach(video => observer.observe(video));
-
- }else{
-
-  videos.forEach(video => video.play().catch(()=>{}));
-
- }
+if(!filteredTemplates.length){
+message.textContent = "Шаблоны не найдены.";
+pagination.style.display = "none";
+return;
 }
 
-// Переключение страниц
+const totalPages = Math.ceil(filteredTemplates.length / PAGE_SIZE);
+const start = (currentPage - 1) * PAGE_SIZE;
+const items = filteredTemplates.slice(start, start + PAGE_SIZE);
 
-document.getElementById("prevPage").addEventListener("click",function(){
+message.textContent = "Найдено шаблонов: " + filteredTemplates.length;
 
- if(currentPage > 1){
-  currentPage--;
-  renderTemplates();
-  document.getElementById("templates").scrollIntoView({
-   behavior:"smooth"
-  });
- }
+items.forEach(template => {
+const card = document.createElement("div");
+card.className = "template-card";
 
+const previewUrl = template.preview || template.cover || "";
+
+if(previewUrl && /\.(mp4|webm)(\?|$)/i.test(previewUrl)){
+const video = document.createElement("video");
+video.className = "template-preview";
+video.src = previewUrl;
+video.muted = true;
+video.loop = true;
+video.playsInline = true;
+video.preload = "none";
+card.appendChild(video);
+}else if(previewUrl){
+const img = document.createElement("img");
+img.className = "template-preview";
+img.src = previewUrl;
+img.alt = template.name;
+img.loading = "lazy";
+card.appendChild(img);
+}else{
+const placeholder = document.createElement("div");
+placeholder.className = "template-preview";
+placeholder.textContent = "🎬";
+placeholder.style.display = "grid";
+placeholder.style.placeItems = "center";
+placeholder.style.fontSize = "60px";
+card.appendChild(placeholder);
+}
+
+const info = document.createElement("div");
+info.className = "template-info";
+
+const title = document.createElement("h3");
+title.textContent = template.name;
+
+const desc = document.createElement("p");
+desc.textContent = template.description || "Создай уникальное AI-видео.";
+
+const details = document.createElement("p");
+details.style.marginTop = "8px";
+details.textContent =
+"📸 Фото: " + getImageCount(template) +
+" · 🎟 " + template.credits + " кредитов";
+
+const price = document.createElement("p");
+price.className = "template-price";
+price.textContent = money(template.price) + " сом";
+
+const btn = document.createElement("button");
+btn.type = "button";
+btn.textContent = "Выбрать шаблон";
+btn.addEventListener("click", () => selectTemplate(template));
+
+info.append(title, desc, details, price, btn);
+card.appendChild(info);
+grid.appendChild(card);
 });
 
-document.getElementById("nextPage").addEventListener("click",function(){
+pagination.style.display = totalPages > 1 ? "flex" : "none";
+document.getElementById("pageInfo").textContent =
+currentPage + " / " + totalPages;
 
- const totalPages = Math.ceil(filteredTemplates.length / PAGE_SIZE);
+document.getElementById("prevPage").disabled = currentPage <= 1;
+document.getElementById("nextPage").disabled = currentPage >= totalPages;
 
- if(currentPage < totalPages){
-  currentPage++;
-  renderTemplates();
-  document.getElementById("templates").scrollIntoView({
-   behavior:"smooth"
-  });
- }
+const videos = grid.querySelectorAll("video");
 
+if("IntersectionObserver" in window){
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if(entry.isIntersecting) entry.target.play().catch(()=>{});
+else entry.target.pause();
+});
+},{threshold:0.2});
+
+videos.forEach(v => observer.observe(v));
+}else{
+videos.forEach(v => v.play().catch(()=>{}));
+}
+}
+
+function selectTemplate(template){
+selectedTemplate = template;
+
+const count = getImageCount(template);
+const selected = document.getElementById("selectedTemplate");
+
+selected.style.display = "block";
+selected.innerHTML = "";
+
+const title = document.createElement("strong");
+title.textContent = "✅ " + template.name;
+
+const line1 = document.createElement("div");
+line1.textContent = "ID: " + template.id;
+
+const line2 = document.createElement("div");
+line2.textContent = "Фото: " + count;
+
+const line3 = document.createElement("div");
+line3.textContent = "Кредит: " + template.credits;
+
+const line4 = document.createElement("div");
+line4.textContent = "Цена: " + money(template.price) + " сом";
+
+selected.append(title, line1, line2, line3, line4);
+
+const photo2 = document.getElementById("photo2Block");
+const photo2Input = form.elements.photo2;
+
+photo2.style.display = count === 2 ? "block" : "none";
+photo2Input.required = count === 2;
+
+submitButton.disabled = false;
+submitButton.textContent = "Оплатить и отправить заказ";
+
+document.getElementById("orderMessage").textContent = "";
+
+document.getElementById("order").scrollIntoView({
+behavior:"smooth"
+});
+}
+
+document.getElementById("prevPage").addEventListener("click", () => {
+if(currentPage > 1){
+currentPage--;
+renderTemplates();
+}
 });
 
-document.getElementById("templateSearch").addEventListener(
- "input",applyTemplateFilters
-);
-
-document.getElementById("templateSort").addEventListener(
- "change",applyTemplateFilters
-);
-
-// Тандалган шаблон үчүн форманы даярдоо
-
-function selectPixVerseTemplate(template){
-
- const templateId = template.template_id;
-
- if(!templateId){
-  alert("Не удалось определить ID шаблона.");
-  return;
- }
-
- const requirements = getTemplateInputs(template);
-
- if(requirements.imageCount > 2){
-  alert("Этот шаблон требует более двух фотографий. Пока он не поддерживается.");
-  return;
- }
-
- const title =
-  template.display_name || template.name || "AI видеошаблон";
-
- selectedPixVerseTemplate = {
-  id:String(templateId),
-  name:String(title),
-  imageInputs:requirements.imageInputs,
-  textInputs:requirements.textInputs,
-  imageCount:requirements.imageCount
- };
-
- const select = document.querySelector(
-  '#dreamixOrder select[name="videoType"]'
- );
-
- select.value = "PixVerse видеошаблон";
-
- const selectedBox = document.getElementById("selectedTemplate");
-
- selectedBox.style.display = "block";
- selectedBox.textContent =
-  "✅ Выбран шаблон: " + title +
-  " | ID: " + templateId;
-
- // Скрываем и настраиваем поля фотографий
-
- const photo1Block = document.getElementById("photo1Block");
- const photo2Block = document.getElementById("photo2Block");
-
- const photo1 = document.querySelector('[name="photo"]');
- const photo2 = document.querySelector('[name="photo2"]');
-
- const count = requirements.imageCount;
-
- photo1Block.style.display = count >= 1 ? "block" : "none";
- photo2Block.style.display = count >= 2 ? "block" : "none";
-
- photo1.required = count >= 1;
- photo2.required = count >= 2;
-
- if(count >= 1){
-  const firstName = requirements.imageInputs[0]?.name || "Фото 1";
-  document.getElementById("photo1Label").textContent =
-   "📸 " + firstName + " (обязательно)";
- }
-
- if(count >= 2){
-  const secondName = requirements.imageInputs[1]?.name || "Фото 2";
-  document.getElementById("photo2Label").textContent =
-   "📸 " + secondName + " (обязательно)";
- }
-
- // Текстовые поля шаблона
-
- const templateInputs = document.getElementById("templateInputs");
- templateInputs.innerHTML = "";
-
- if(requirements.textInputs.length){
-
-  templateInputs.style.display = "block";
-
-  const titleText = document.createElement("p");
-  titleText.textContent = "✏️ Дополнительные данные шаблона";
-  titleText.style.color = "#d8b4fe";
-  titleText.style.marginBottom = "12px";
-
-  templateInputs.appendChild(titleText);
-
-  requirements.textInputs.forEach((item,index) => {
-
-   const label = document.createElement("label");
-   label.textContent = item.name || ("Текст " + (index + 1));
-
-   const input = document.createElement("input");
-   input.type = "text";
-   input.dataset.templateText = "true";
-   input.dataset.inputKey = item.input_key || "";
-   input.placeholder = item.default_value || "Введите текст";
-   input.value = item.default_value || "";
-   input.maxLength = 500;
-
-   templateInputs.appendChild(label);
-   templateInputs.appendChild(input);
-
-  });
-
-  const hint = document.createElement("p");
-  hint.className = "hint";
-  hint.textContent =
-   "Указанный текст будет добавлен к информации вашего заказа.";
-
-  templateInputs.appendChild(hint);
-
- }else{
-
-  templateInputs.style.display = "none";
-
- }
-
- // Добавляем информацию в сообщение
-
- const messageField = document.querySelector(
-  '#dreamixOrder textarea[name="message"]'
- );
-
- messageField.value =
-  "Выбран PixVerse шаблон: " + title +
-  "\nID шаблона: " + templateId;
-
- document.querySelector(".order-section").scrollIntoView({
-  behavior:"smooth"
- });
-
+document.getElementById("nextPage").addEventListener("click", () => {
+const total = Math.ceil(filteredTemplates.length / PAGE_SIZE);
+if(currentPage < total){
+currentPage++;
+renderTemplates();
 }
+});
 
-function clearTemplateSelection(){
-
- document.getElementById("selectedTemplate").style.display = "none";
-
- const templateInputs = document.getElementById("templateInputs");
- templateInputs.innerHTML = "";
- templateInputs.style.display = "none";
-
- const photo1Block = document.getElementById("photo1Block");
- const photo2Block = document.getElementById("photo2Block");
-
- const photo1 = document.querySelector('[name="photo"]');
- const photo2 = document.querySelector('[name="photo2"]');
-
- photo1Block.style.display = "block";
- photo2Block.style.display = "block";
-
- photo1.required = true;
- photo2.required = false;
-
- document.getElementById("photo1Label").textContent =
-  "Загрузите фотографию";
-
- document.getElementById("photo2Label").textContent =
-  "Дополнительная фотография (необязательно)";
-
-}
+document.getElementById("templateSearch").addEventListener("input", applyFilters);
+document.getElementById("templateSort").addEventListener("change", applyFilters);
 
 // Заказ жөнөтүү
 
-document.getElementById("dreamixOrder").addEventListener(
- "submit",
- async function(e){
+form.addEventListener("submit", async e => {
+e.preventDefault();
 
-  e.preventDefault();
+const result = document.getElementById("orderMessage");
 
-  const form = this;
-  const button = document.getElementById("submitOrder");
-  const result = document.getElementById("orderMessage");
+if(!selectedTemplate){
+result.textContent = "Сначала выберите шаблон.";
+return;
+}
 
-  if(!form.reportValidity()) return;
+const userId = form.elements.userId.value.trim();
 
-  if(selectedPixVerseTemplate){
+if(!/^[0-9]+$/.test(userId)){
+result.textContent = "Укажите правильный числовой Telegram ID.";
+return;
+}
 
-   const count = selectedPixVerseTemplate.imageCount;
+const photo1 = form.elements.photo1.files[0];
+const photo2 = form.elements.photo2.files[0];
+const receipt = form.elements.receipt.files[0];
 
-   if(count >= 1 && !form.querySelector('[name="photo"]').files.length){
-    result.textContent = "❌ Загрузите первую фотографию.";
-    return;
-   }
+if(!photo1){
+result.textContent = "Загрузите первую фотографию.";
+return;
+}
 
-   if(count >= 2 && !form.querySelector('[name="photo2"]').files.length){
-    result.textContent = "❌ Загрузите вторую фотографию.";
-    return;
-   }
+if(getImageCount(selectedTemplate) === 2 && !photo2){
+result.textContent = "Загрузите вторую фотографию.";
+return;
+}
 
-  }
+if(!receipt){
+result.textContent = "Загрузите чек об оплате.";
+return;
+}
 
-  button.disabled = true;
-  button.textContent = "Отправка...";
-  result.textContent = "Отправляем ваш заказ...";
+if(photo1.size > 20 * 1024 * 1024 ||
+(getImageCount(selectedTemplate) === 2 && photo2.size > 20 * 1024 * 1024) ||
+receipt.size > 20 * 1024 * 1024){
+result.textContent = "Размер каждого файла не должен превышать 20 MB.";
+return;
+}
 
-  try{
+const paymentMethod = form.elements.paymentMethod.value;
 
-   const formData = new FormData(form);
+if(!paymentMethod){
+result.textContent = "Выберите способ оплаты.";
+return;
+}
 
-   // Информация о выбранном шаблоне
+const formData = new FormData();
 
-   if(selectedPixVerseTemplate){
+formData.set("templateId", selectedTemplate.id);
+formData.set("userId", userId);
+formData.set("contact", form.elements.contact.value.trim());
+formData.set("paymentMethod", paymentMethod);
+formData.set("photo1", photo1);
+formData.set("receipt", receipt);
 
-    let extraInfo = "";
+if(getImageCount(selectedTemplate) === 2){
+formData.set("photo2", photo2);
+}
 
-    extraInfo += "\n\n--- PIXVERSE TEMPLATE ---";
-    extraInfo += "\nНазвание: " + selectedPixVerseTemplate.name;
-    extraInfo += "\nTemplate ID: " + selectedPixVerseTemplate.id;
+formData.set("message", form.elements.message.value || "");
 
-    // Сохраняем текстовые данные в сообщении заказа
+submitButton.disabled = true;
+submitButton.textContent = "Отправляем...";
+result.textContent = "⏳ Отправляем заказ...";
 
-    const textFields = document.querySelectorAll(
-     '#templateInputs [data-template-text="true"]'
-    );
+try{
+const response = await fetch(API_URL + "/order", {
+method:"POST",
+body:formData
+});
 
-    textFields.forEach((field,index) => {
+const data = await response.json();
 
-     extraInfo += "\nТекстовое поле " + (index + 1) + ": " +
-      field.value;
+if(!response.ok || !data.success){
+throw new Error(data.message || "Ошибка отправки заказа");
+}
 
-     if(field.dataset.inputKey){
-      extraInfo += "\nInput key: " + field.dataset.inputKey;
-     }
+result.textContent =
+"✅ Заказ №" + data.orderId +
+" принят! Сумма: " + data.price +
+" сом. Ожидайте подтверждения оплаты.";
 
-    });
+form.reset();
+selectedTemplate = null;
 
-    const originalMessage =
-     form.querySelector('[name="message"]').value || "";
+document.getElementById("selectedTemplate").style.display = "none";
+document.getElementById("photo2Block").style.display = "none";
 
-    formData.set(
-     "message",
-     originalMessage + extraInfo
-    );
+submitButton.textContent = "Сначала выбери шаблон";
 
-    formData.set("videoType","PixVerse видеошаблон");
+}catch(error){
+console.error(error);
+result.textContent = "❌ " + error.message;
+submitButton.textContent = "Повторить отправку";
+}finally{
+submitButton.disabled = !selectedTemplate;
+}
+}
 
-   }
-
-   const response = await fetch(API_URL + "/order",{
-    method:"POST",
-    body:formData
-   });
-
-   const data = await response.json();
-
-   if(!response.ok || !data.success){
-    throw new Error(data.message || "Не удалось отправить заказ");
-   }
-
-   result.textContent =
-    "✅ Заказ успешно отправлен! Скоро мы свяжемся с вами.";
-
-   form.reset();
-
-   selectedPixVerseTemplate = null;
-   clearTemplateSelection();
-
-  }catch(error){
-
-   console.error("Order error:",error);
-
-   result.textContent =
-    "❌ " + (error.message ||
-    "Ошибка соединения. Попробуйте ещё раз.");
-
-  }finally{
-
-   button.disabled = false;
-   button.textContent = "Отправить заказ";
-
-  }
-
- }
 );
 
-// Инициализация
-
-loadPixVerseTemplates();
-
+loadTemplates();
 </script>
 
 </body>
