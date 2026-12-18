@@ -185,7 +185,7 @@ DREAMIX STUDIO © 2026<br>
 </footer>
 
 <script>
-const API_URL = "https://dremix-api.aibekbeishembekuulu.workers.dev";
+  const API_URL = "https://dremix-api.aibekbeishembekuulu.workers.dev";
 const PAGE_SIZE = 20;
 
 let allTemplates = [];
@@ -200,6 +200,156 @@ const pagination = document.getElementById("pagination");
 const form = document.getElementById("dreamixOrder");
 const submitButton = document.getElementById("submitOrder");
 
+// =====================================
+// ОРУСЧА КОТОРМОЛОР ЖАНА АЧКЫЧ СӨЗДӨР
+// =====================================
+
+const translations = [
+{
+match: /our k-drama love story|k-drama love story/i,
+name: "Наша история любви в стиле дорамы",
+description: "Загрузите две фотографии и превратите вашу историю любви в романтическую корейскую дораму с красивыми кадрами и незабываемыми моментами.",
+tags: "любовь романтика дорама корейская дорама парень девушка пара влюбленные история любви k drama"
+},
+{
+match: /love story|romantic love|romance|couple love/i,
+name: "Романтическая история любви",
+description: "Создайте красивое романтическое видео из своих фотографий. Идеально для влюблённых и особенных моментов.",
+tags: "любовь романтика романтическое видео пара влюбленные парень девушка отношения"
+},
+{
+match: /birthday|happy birthday|b.?day/i,
+name: "Праздничное видео на день рождения",
+description: "Превратите свою фотографию в яркое праздничное видео. Создайте незабываемое поздравление.",
+tags: "день рождения деньрожденный поздравление праздник торт подарок birthday"
+},
+{
+match: /wedding|bride|groom|marriage/i,
+name: "Свадебная история",
+description: "Создайте красивое свадебное видео из фотографий и сохраните самые тёплые воспоминания.",
+tags: "свадьба жених невеста брак любовь свадебное видео wedding"
+},
+{
+match: /dance|dancing/i,
+name: "Танцевальное видео",
+description: "Оживите фотографию и превратите её в эффектное танцевальное видео.",
+tags: "танец танцы танцует dancing dance музыка движение"
+},
+{
+match: /movie|cinema|film|hollywood/i,
+name: "В главной роли фильма",
+description: "Превратите свою фотографию в кинематографичное видео и почувствуйте себя главным героем фильма.",
+tags: "фильм кино голливуд актёр актриса герой киношное видео movie cinema"
+},
+{
+match: /superhero|hero|marvel|super hero/i,
+name: "Супергерой",
+description: "Превратите свою фотографию в эффектное видео в образе настоящего супергероя.",
+tags: "супергерой герой сила фантастика marvel superhero"
+},
+{
+match: /anime|manga/i,
+name: "Аниме-образ",
+description: "Преобразите фотографию в яркий аниме-стиль.",
+tags: "аниме манга японский мультфильм anime manga"
+},
+{
+match: /magic|magical|fantasy|fairy/i,
+name: "Волшебный мир",
+description: "Погрузитесь в атмосферу волшебства с необычным AI-видео из вашей фотографии.",
+tags: "магия волшебство фантазия сказка фэнтези magic fantasy"
+},
+{
+match: /fashion|model|beauty|glamour/i,
+name: "Модный образ",
+description: "Создайте стильное видео в образе модели с эффектной атмосферой и красивыми кадрами.",
+tags: "мода модель красота стиль гламур fashion beauty"
+},
+{
+match: /car|automobile|racing|drive/i,
+name: "Автомобильный стиль",
+description: "Создайте динамичное видео с автомобильной атмосферой и эффектными кадрами.",
+tags: "машина автомобиль авто гонки скорость car racing"
+},
+{
+match: /pet|dog|cat|animal/i,
+name: "Милое видео с питомцем",
+description: "Превратите фотографию любимого питомца в необычное и запоминающееся видео.",
+tags: "кот собака животное питомец кошка pet dog cat"
+},
+{
+match: /friend|friendship|bestie/i,
+name: "Видео о дружбе",
+description: "Создайте весёлое и трогательное видео о дружбе из ваших фотографий.",
+tags: "друзья дружба подруга друг лучшие друзья friendship"
+},
+{
+match: /travel|journey|adventure/i,
+name: "Путешествие мечты",
+description: "Создайте атмосферное видео о путешествиях и приключениях из своей фотографии.",
+tags: "путешествие отпуск приключение поездка море горы travel adventure"
+},
+{
+match: /flower|floral|rose|garden/i,
+name: "Цветочная эстетика",
+description: "Нежное видео с красивой цветочной атмосферой и эстетичными эффектами.",
+tags: "цветы розы цветочная эстетика сад floral flower rose"
+},
+{
+match: /cyber|robot|futur|technology/i,
+name: "Футуристический образ",
+description: "Откройте мир будущего с необычными цифровыми эффектами.",
+tags: "киберпанк робот технологии будущее фантастика cyber future"
+}
+];
+
+function normalize(value){
+return String(value || "")
+.toLowerCase()
+.normalize("ё")
+.replace(/ё/g, "е")
+.replace(/[’'`]/g, "")
+.replace(/[^a-zа-я0-9]+/gi, " ")
+.trim();
+}
+
+function getTranslation(template){
+const originalName = String(template.name || "");
+const originalDescription = String(template.description || "");
+
+for(const item of translations){
+if(item.match.test(originalName) || item.match.test(originalDescription)){
+return {
+name: item.name,
+description: item.description,
+tags: item.tags
+};
+}
+}
+
+return {
+name: originalName,
+description: originalDescription || "Создайте уникальное AI-видео из своей фотографии.",
+tags: ""
+};
+}
+
+function getSearchText(template){
+const translated = getTranslation(template);
+
+return normalize([
+template.name,
+template.description,
+translated.name,
+translated.description,
+translated.tags
+].join(" "));
+}
+
+// =====================================
+// ЖАЛПЫ ФУНКЦИЯЛАР
+// =====================================
+
 function money(value){
 return Number(value || 0).toLocaleString("ru-RU");
 }
@@ -207,6 +357,10 @@ return Number(value || 0).toLocaleString("ru-RU");
 function getImageCount(template){
 return Number(template.imageCount || 1);
 }
+
+// =====================================
+// ШАБЛОНДОРДУ ЖҮКТӨӨ
+// =====================================
 
 async function loadTemplates(){
 message.textContent = "⏳ Загружаем шаблоны...";
@@ -233,6 +387,7 @@ return;
 }
 
 message.textContent = "Загружено шаблонов: " + allTemplates.length;
+
 applyFilters();
 
 }catch(error){
@@ -241,17 +396,25 @@ message.textContent = "❌ Не удалось загрузить шаблоны
 }
 }
 
+// =====================================
+// ИЗДӨӨ ЖАНА ФИЛЬТР
+// =====================================
+
 function applyFilters(){
-const search = document.getElementById("templateSearch").value.trim().toLowerCase();
+const search = normalize(
+document.getElementById("templateSearch").value
+);
+
 const sort = document.getElementById("templateSort").value;
 
 filteredTemplates = allTemplates.filter(t => {
-const title = String(t.name || "").toLowerCase();
-const description = String(t.description || "").toLowerCase();
 const count = getImageCount(t);
 
-const searchMatch = title.includes(search) || description.includes(search);
-const sortMatch = sort === "all" ||
+const searchMatch = !search ||
+getSearchText(t).includes(search);
+
+const sortMatch =
+sort === "all" ||
 (sort === "one" && count === 1) ||
 (sort === "two" && count === 2);
 
@@ -262,11 +425,15 @@ currentPage = 1;
 renderTemplates();
 }
 
+// =====================================
+// ШАБЛОНДОРДУ КӨРСӨТҮҮ
+// =====================================
+
 function renderTemplates(){
 grid.innerHTML = "";
 
 if(!filteredTemplates.length){
-message.textContent = "Шаблоны не найдены.";
+message.textContent = "Шаблоны не найдены. Попробуйте другие слова.";
 pagination.style.display = "none";
 return;
 }
@@ -278,6 +445,8 @@ const items = filteredTemplates.slice(start, start + PAGE_SIZE);
 message.textContent = "Найдено шаблонов: " + filteredTemplates.length;
 
 items.forEach(template => {
+const translated = getTranslation(template);
+
 const card = document.createElement("div");
 card.className = "template-card";
 
@@ -292,13 +461,15 @@ video.loop = true;
 video.playsInline = true;
 video.preload = "none";
 card.appendChild(video);
+
 }else if(previewUrl){
 const img = document.createElement("img");
 img.className = "template-preview";
 img.src = previewUrl;
-img.alt = template.name;
+img.alt = translated.name;
 img.loading = "lazy";
 card.appendChild(img);
+
 }else{
 const placeholder = document.createElement("div");
 placeholder.className = "template-preview";
@@ -313,10 +484,10 @@ const info = document.createElement("div");
 info.className = "template-info";
 
 const title = document.createElement("h3");
-title.textContent = template.name;
+title.textContent = translated.name;
 
 const desc = document.createElement("p");
-desc.textContent = template.description || "Создай уникальное AI-видео.";
+desc.textContent = translated.description;
 
 const details = document.createElement("p");
 details.style.marginTop = "8px";
@@ -339,6 +510,7 @@ grid.appendChild(card);
 });
 
 pagination.style.display = totalPages > 1 ? "flex" : "none";
+
 document.getElementById("pageInfo").textContent =
 currentPage + " / " + totalPages;
 
@@ -350,28 +522,38 @@ const videos = grid.querySelectorAll("video");
 if("IntersectionObserver" in window){
 const observer = new IntersectionObserver(entries => {
 entries.forEach(entry => {
-if(entry.isIntersecting) entry.target.play().catch(()=>{});
-else entry.target.pause();
+if(entry.isIntersecting){
+entry.target.play().catch(()=>{});
+}else{
+entry.target.pause();
+}
 });
 },{threshold:0.2});
 
 videos.forEach(v => observer.observe(v));
+
 }else{
 videos.forEach(v => v.play().catch(()=>{}));
 }
 }
 
+// =====================================
+// ШАБЛОН ТАНДОО
+// =====================================
+
 function selectTemplate(template){
 selectedTemplate = template;
 
+const translated = getTranslation(template);
 const count = getImageCount(template);
+
 const selected = document.getElementById("selectedTemplate");
 
 selected.style.display = "block";
 selected.innerHTML = "";
 
 const title = document.createElement("strong");
-title.textContent = "✅ " + template.name;
+title.textContent = "✅ " + translated.name;
 
 const line1 = document.createElement("div");
 line1.textContent = "ID: " + template.id;
@@ -380,7 +562,7 @@ const line2 = document.createElement("div");
 line2.textContent = "Фото: " + count;
 
 const line3 = document.createElement("div");
-line3.textContent = "Кредит: " + template.credits;
+line3.textContent = "Кредитов: " + template.credits;
 
 const line4 = document.createElement("div");
 line4.textContent = "Цена: " + money(template.price) + " сом";
@@ -403,6 +585,10 @@ behavior:"smooth"
 });
 }
 
+// =====================================
+// БЕТТЕРДИРҮҮ
+// =====================================
+
 document.getElementById("prevPage").addEventListener("click", () => {
 if(currentPage > 1){
 currentPage--;
@@ -412,6 +598,7 @@ renderTemplates();
 
 document.getElementById("nextPage").addEventListener("click", () => {
 const total = Math.ceil(filteredTemplates.length / PAGE_SIZE);
+
 if(currentPage < total){
 currentPage++;
 renderTemplates();
@@ -419,9 +606,12 @@ renderTemplates();
 });
 
 document.getElementById("templateSearch").addEventListener("input", applyFilters);
+
 document.getElementById("templateSort").addEventListener("change", applyFilters);
 
-// Заказ жөнөтүү
+// =====================================
+// ЗАКАЗ ЖӨНӨТҮҮ
+// =====================================
 
 form.addEventListener("submit", async e => {
 e.preventDefault();
@@ -459,9 +649,11 @@ result.textContent = "Загрузите чек об оплате.";
 return;
 }
 
-if(photo1.size > 20 * 1024 * 1024 ||
+if(
+photo1.size > 20 * 1024 * 1024 ||
 (getImageCount(selectedTemplate) === 2 && photo2.size > 20 * 1024 * 1024) ||
-receipt.size > 20 * 1024 * 1024){
+receipt.size > 20 * 1024 * 1024
+){
 result.textContent = "Размер каждого файла не должен превышать 20 MB.";
 return;
 }
@@ -521,12 +713,11 @@ submitButton.textContent = "Сначала выбери шаблон";
 console.error(error);
 result.textContent = "❌ " + error.message;
 submitButton.textContent = "Повторить отправку";
+
 }finally{
 submitButton.disabled = !selectedTemplate;
 }
-}
-
-);
+});
 
 loadTemplates();
 </script>
