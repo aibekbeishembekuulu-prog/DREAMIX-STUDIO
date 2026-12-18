@@ -6,6 +6,8 @@
 <title>DREAMIX STUDIO — AI Video Magic</title>
 <meta name="description" content="Создавайте уникальные AI-видео из своих фотографий.">
 
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#0b0b13;color:white}
@@ -142,10 +144,6 @@ MBANK / O!Деньги<br>
 
 <form id="dreamixOrder">
 
-<label>Ваш Telegram ID (обязательно)</label>
-<input type="text" name="userId" inputmode="numeric" pattern="[0-9]+" placeholder="Например: 123456789" required>
-<p class="hint">Укажи числовой Telegram ID. Без него бот не сможет отправить тебе готовое видео.</p>
-
 <label>Ваш телефон или Telegram</label>
 <input type="text" name="contact" placeholder="+996... или @username" required>
 
@@ -186,6 +184,25 @@ DREAMIX STUDIO © 2026<br>
 
 <script>
 "use strict";
+
+// =====================================
+// TELEGRAM MINI APP AUTHENTICATION
+// =====================================
+
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+function getTelegramInitData() {
+  if (!tg || !tg.initData) {
+    return "";
+  }
+
+  return tg.initData;
+}
 
 const API_URL = "https://dremix-api.aibekbeishembekuulu.workers.dev";
 const PAGE_SIZE = 20;
@@ -682,10 +699,12 @@ result.textContent = "Сначала выберите шаблон.";
 return;
 }
 
-const userId = form.elements.userId.value.trim();
+// Telegram авторизациясын текшерүү
+const initData = getTelegramInitData();
 
-if(!/^[0-9]+$/.test(userId)){
-result.textContent = "Укажите правильный числовой Telegram ID.";
+if(!initData){
+result.textContent =
+"❌ Откройте DREAMIX STUDIO через Telegram-бота.";
 return;
 }
 
@@ -727,7 +746,7 @@ return;
 const formData = new FormData();
 
 formData.set("templateId", selectedTemplate.id);
-formData.set("userId", userId);
+formData.set("initData", initData);
 formData.set("contact", form.elements.contact.value.trim());
 formData.set("paymentMethod", paymentMethod);
 formData.set("photo1", photo1);
