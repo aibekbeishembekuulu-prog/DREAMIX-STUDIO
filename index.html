@@ -22,71 +22,40 @@ header{
  align-items:center;
 }
 
-.logo{
- font-size:25px;
- font-weight:900;
- letter-spacing:2px;
-}
-
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
 .logo span{color:#a78bfa}
 
 nav a{
- color:#ddd;
- text-decoration:none;
- margin-left:20px;
- font-size:14px;
+ color:#ddd;text-decoration:none;
+ margin-left:20px;font-size:14px;
 }
 
-.hero{
- padding:65px 7% 45px;
- text-align:center;
-}
-
-.tag{
- color:#c4b5fd;
- font-size:13px;
- letter-spacing:3px;
-}
+.hero{padding:65px 7% 45px;text-align:center}
+.tag{color:#c4b5fd;font-size:13px;letter-spacing:3px}
 
 h1{
  font-size:clamp(38px,7vw,68px);
- margin:22px 0;
- line-height:1.08;
+ margin:22px 0;line-height:1.08;
 }
-
 h1 span{color:#a78bfa}
 
 .hero p{
- color:#aaa;
- max-width:580px;
- margin:auto;
- line-height:1.7;
+ color:#aaa;max-width:580px;
+ margin:auto;line-height:1.7;
 }
 
 .btn{
- display:inline-block;
- background:#8b5cf6;
- color:white;
- padding:16px 28px;
- border-radius:12px;
- text-decoration:none;
- font-weight:bold;
- margin-top:28px;
+ display:inline-block;background:#8b5cf6;
+ color:white;padding:16px 28px;
+ border-radius:12px;text-decoration:none;
+ font-weight:bold;margin-top:28px;
 }
 
 .section{padding:45px 7%}
-
-.section h2{
- text-align:center;
- font-size:30px;
- margin-bottom:12px;
+.section h2,.templates-section h2{
+ text-align:center;font-size:30px;margin-bottom:12px;
 }
-
-.sub{
- text-align:center;
- color:#999;
- margin-bottom:30px;
-}
+.sub{text-align:center;color:#999;margin-bottom:30px}
 
 .grid{
  display:grid;
@@ -95,45 +64,34 @@ h1 span{color:#a78bfa}
 }
 
 .item{
- background:#171725;
- border:1px solid #29293b;
- border-radius:18px;
- padding:24px;
- transition:.2s;
+ background:#171725;border:1px solid #29293b;
+ border-radius:18px;padding:24px;transition:.2s;
 }
-
-.item:hover{
- border-color:#a78bfa;
- transform:translateY(-4px);
-}
-
-.emoji{
- font-size:35px;
- margin-bottom:15px;
-}
-
+.item:hover{border-color:#a78bfa;transform:translateY(-4px)}
+.emoji{font-size:35px;margin-bottom:15px}
 .item h3{margin-bottom:10px}
-
-.item p{
- color:#aaa;
- font-size:14px;
- line-height:1.6;
-}
-
+.item p{color:#aaa;font-size:14px;line-height:1.6}
 .item button{
- margin-top:18px;
- background:#8b5cf6;
- border:0;
- color:white;
- padding:11px 17px;
- border-radius:9px;
+ margin-top:18px;background:#8b5cf6;border:0;
+ color:white;padding:11px 17px;border-radius:9px;
  cursor:pointer;
 }
 
-/* PIXVERSE TEMPLATES */
+/* PIXVERSE */
 
-.templates-section{
- padding:45px 7%;
+.templates-section{padding:45px 7%}
+
+.template-tools{
+ max-width:850px;margin:0 auto 25px;
+ display:grid;grid-template-columns:1fr 180px;
+ gap:12px;
+}
+
+.template-tools input,
+.template-tools select{
+ width:100%;padding:14px;
+ border:1px solid #514768;border-radius:10px;
+ background:#171725;color:white;font-size:15px;
 }
 
 .templates-grid{
@@ -143,164 +101,127 @@ h1 span{color:#a78bfa}
 }
 
 .template-card{
- background:#171725;
- border:1px solid #29293b;
- border-radius:16px;
- overflow:hidden;
- transition:.2s;
+ background:#171725;border:1px solid #29293b;
+ border-radius:16px;overflow:hidden;transition:.2s;
 }
-
-.template-card:hover{
- border-color:#a78bfa;
- transform:translateY(-3px);
-}
+.template-card:hover{border-color:#a78bfa;transform:translateY(-3px)}
 
 .template-preview{
- width:100%;
- aspect-ratio:9/16;
- max-height:320px;
- background:#242034;
- object-fit:cover;
- display:block;
+ width:100%;aspect-ratio:9/16;
+ max-height:320px;background:#242034;
+ object-fit:cover;display:block;
 }
 
-.template-info{
- padding:15px;
-}
-
-.template-info h3{
- font-size:16px;
- margin-bottom:8px;
-}
-
-.template-info p{
- color:#aaa;
- font-size:13px;
- line-height:1.5;
-}
+.template-info{padding:15px}
+.template-info h3{font-size:16px;margin-bottom:8px}
+.template-info p{color:#aaa;font-size:13px;line-height:1.5}
 
 .template-info button{
- width:100%;
- margin-top:14px;
- padding:11px;
- border:0;
- border-radius:9px;
- background:#8b5cf6;
- color:white;
- font-weight:bold;
- cursor:pointer;
+ width:100%;margin-top:14px;padding:11px;
+ border:0;border-radius:9px;
+ background:#8b5cf6;color:white;
+ font-weight:bold;cursor:pointer;
 }
-
-.template-info button:hover{
- background:#7c3aed;
+.template-info button:hover{background:#7c3aed}
+.template-info button:disabled{
+ background:#484052;cursor:not-allowed;opacity:.7;
 }
 
 #templatesMessage{
- text-align:center;
- color:#aaa;
- padding:25px 10px;
+ text-align:center;color:#aaa;padding:25px 10px;
  line-height:1.6;
 }
 
-.steps{
- max-width:650px;
- margin:auto;
- color:#ccc;
- line-height:2;
+.pagination{
+ display:flex;justify-content:center;
+ align-items:center;gap:15px;margin-top:25px;
 }
 
+.pagination button{
+ background:#29213c;color:white;
+ border:1px solid #514768;
+ border-radius:9px;padding:11px 18px;
+ cursor:pointer;
+}
+.pagination button:disabled{opacity:.35;cursor:not-allowed}
+#pageInfo{color:#aaa;font-size:14px}
+
+.steps{
+ max-width:650px;margin:auto;color:#ccc;line-height:2;
+}
+
+/* ORDER */
+
 .order-section{
- max-width:520px;
- margin:45px auto;
- padding:24px;
- background:#171525;
- border:1px solid #39304f;
- border-radius:20px;
+ max-width:520px;margin:45px auto;
+ padding:24px;background:#171525;
+ border:1px solid #39304f;border-radius:20px;
  color:white;
 }
 
-.order-section h2{
- text-align:center;
- margin-bottom:10px;
-}
-
-.order-section p{
- text-align:center;
- color:#b9b2ca;
-}
+.order-section h2{text-align:center;margin-bottom:10px}
+.order-section p{text-align:center;color:#b9b2ca}
 
 .order-section label{
- display:block;
- margin:16px 0 7px;
+ display:block;margin:16px 0 7px;
 }
 
 .order-section input,
 .order-section select,
 .order-section textarea{
- width:100%;
- padding:13px;
- border:1px solid #514768;
- border-radius:10px;
- background:#242034;
- color:white;
- font-size:15px;
+ width:100%;padding:13px;
+ border:1px solid #514768;border-radius:10px;
+ background:#242034;color:white;font-size:15px;
 }
 
-.order-section input[type="file"]{
- font-size:13px;
-}
+.order-section input[type="file"]{font-size:13px}
 
 .order-section button{
- width:100%;
- margin-top:22px;
- padding:15px;
- border:none;
- border-radius:12px;
- background:#8b5cf6;
- color:white;
- font-size:17px;
- font-weight:bold;
- cursor:pointer;
+ width:100%;margin-top:22px;padding:15px;
+ border:none;border-radius:12px;
+ background:#8b5cf6;color:white;
+ font-size:17px;font-weight:bold;cursor:pointer;
 }
 
-.order-section button:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
+.order-section button:disabled{opacity:.5;cursor:not-allowed}
 
 #selectedTemplate{
- display:none;
- margin-top:12px;
- padding:12px;
- border:1px solid #8b5cf6;
- border-radius:10px;
- color:#d8b4fe;
- font-size:14px;
- line-height:1.5;
+ display:none;margin-top:12px;padding:12px;
+ border:1px solid #8b5cf6;border-radius:10px;
+ color:#d8b4fe;font-size:14px;line-height:1.5;
+ overflow-wrap:anywhere;
+}
+
+#templateInputs{
+ display:none;margin-top:15px;padding:14px;
+ background:#211b32;border:1px solid #514768;
+ border-radius:12px;
+}
+
+#templateInputs .hint{
+ color:#aaa;font-size:12px;line-height:1.5;
+ margin-top:8px;
 }
 
 #orderMessage{
- margin-top:15px;
- color:#c4b5fd;
- text-align:center;
- line-height:1.5;
+ margin-top:15px;color:#c4b5fd;
+ text-align:center;line-height:1.5;
  overflow-wrap:anywhere;
 }
 
 footer{
- text-align:center;
- padding:35px;
- color:#777;
- border-top:1px solid #252536;
+ text-align:center;padding:35px;
+ color:#777;border-top:1px solid #252536;
 }
 
 @media(max-width:600px){
  header{padding:18px 5%}
  .logo{font-size:20px}
- nav a{margin-left:10px;font-size:12px}
+ nav a{margin-left:9px;font-size:12px}
  .hero{padding:50px 5% 35px}
  .section,.templates-section{padding:35px 5%}
  .order-section{margin:35px 5%;padding:20px}
+ .template-tools{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -318,14 +239,11 @@ footer{
 
 <section class="hero">
  <div class="tag">✨ AI VIDEO CREATION STUDIO</div>
-
  <h1>Преврати свою мечту <span>в видео!</span></h1>
-
  <p>
  Загрузи фотографию, выбери понравившийся стиль
  и создай уникальное персональное видео.
  </p>
-
  <a class="btn" href="#services">🎬 Создать видео</a>
 </section>
 
@@ -374,28 +292,38 @@ footer{
  </div>
 </section>
 
-<!-- PIXVERSE ШАБЛОНДОРУ -->
-
 <section class="templates-section" id="templates">
  <h2>✨ AI видеошаблоны</h2>
- <p class="sub">
- Выбери понравившийся эффект для своего видео
- </p>
+ <p class="sub">Выбери понравившийся эффект для своего видео</p>
 
- <div id="templatesMessage">
-  ⏳ Загружаем видеошаблоны...
+ <div class="template-tools">
+  <input id="templateSearch" type="search"
+   placeholder="🔍 Поиск шаблона..." autocomplete="off">
+
+  <select id="templateSort">
+   <option value="all">Все шаблоны</option>
+   <option value="one">С одной фотографией</option>
+   <option value="two">С двумя фотографиями</option>
+   <option value="text">С текстовым полем</option>
+  </select>
  </div>
 
+ <div id="templatesMessage">⏳ Загружаем видеошаблоны...</div>
  <div class="templates-grid" id="templatesGrid"></div>
+
+ <div class="pagination" id="pagination" style="display:none">
+  <button type="button" id="prevPage">← Назад</button>
+  <span id="pageInfo">1 / 1</span>
+  <button type="button" id="nextPage">Вперёд →</button>
+ </div>
 </section>
 
 <section class="section" id="how">
  <h2>Как это работает?</h2>
  <p class="sub">Всего три простых шага</p>
-
  <div class="steps">
   1. 🎨 Выбери видеошаблон.<br>
-  2. 📸 Загрузи фотографию и добавь текст поздравления.<br>
+  2. 📸 Загрузи фотографию и добавь текст, если требуется.<br>
   3. ✨ Отправь заказ, и мы свяжемся с тобой.
  </div>
 </section>
@@ -419,38 +347,29 @@ footer{
    <option value="PixVerse видеошаблон">PixVerse видеошаблон</option>
   </select>
 
-  <label>Загрузите фотографию</label>
-  <input
-   type="file"
-   name="photo"
-   accept="image/jpeg,image/png,image/webp"
-   required
-  >
+  <div id="photo1Block">
+   <label id="photo1Label">Загрузите фотографию</label>
+   <input type="file" name="photo"
+    accept="image/jpeg,image/png,image/webp" required>
+  </div>
 
-  <label>Дополнительная фотография (необязательно)</label>
-  <input
-   type="file"
-   name="photo2"
-   accept="image/jpeg,image/png,image/webp"
-  >
+  <div id="photo2Block">
+   <label id="photo2Label">Дополнительная фотография (необязательно)</label>
+   <input type="file" name="photo2"
+    accept="image/jpeg,image/png,image/webp">
+  </div>
+
+  <div id="templateInputs"></div>
 
   <label>Текст или пожелание</label>
-  <textarea
-   name="message"
-   rows="4"
-   placeholder="Напишите, каким должно быть видео..."
-  ></textarea>
+  <textarea name="message" rows="4"
+   placeholder="Напишите, каким должно быть видео..."></textarea>
 
   <label>Ваш Telegram или телефон</label>
-  <input
-   type="text"
-   name="contact"
-   placeholder="@username или +996..."
-   required
-  >
+  <input type="text" name="contact"
+   placeholder="@username или +996..." required>
 
-  <button type="submit">Отправить заказ</button>
-
+  <button type="submit" id="submitOrder">Отправить заказ</button>
   <div id="orderMessage" role="status" aria-live="polite"></div>
 
  </form>
@@ -464,7 +383,16 @@ footer{
 <script>
 const API_URL = "https://dremix-api.aibekbeishembekuulu.workers.dev";
 
+const PAGE_SIZE = 20;
+
+let allTemplates = [];
+let filteredTemplates = [];
+let currentPage = 1;
 let selectedPixVerseTemplate = null;
+
+const grid = document.getElementById("templatesGrid");
+const message = document.getElementById("templatesMessage");
+const pagination = document.getElementById("pagination");
 
 function choose(type){
 
@@ -482,26 +410,52 @@ function choose(type){
  select.value = types[type] || "";
 
  selectedPixVerseTemplate = null;
-
- document.getElementById("selectedTemplate").style.display = "none";
+ clearTemplateSelection();
 
  document.querySelector(".order-section").scrollIntoView({
   behavior:"smooth"
  });
 }
 
-// PIXVERSE ШАБЛОНДОРУН ЖҮКТӨӨ
+// Получение информации о входных данных шаблона
+
+function getTemplateInputs(template){
+
+ const inputs = Array.isArray(template.input_limit)
+  ? template.input_limit : [];
+
+ const imageInputs = inputs.filter(
+  item => item.content_type === "image"
+ );
+
+ const textInputs = inputs.filter(
+  item => item.content_type === "text"
+ );
+
+ let imageCount = imageInputs.length;
+
+ if(imageCount === 0 && Number(template.canvas_image_count) > 0){
+  imageCount = Number(template.canvas_image_count);
+ }
+
+ return {
+  imageInputs,
+  textInputs,
+  imageCount
+ };
+}
+
+// Загрузка шаблонов
 
 async function loadPixVerseTemplates(){
 
- const message = document.getElementById("templatesMessage");
- const grid = document.getElementById("templatesGrid");
+ message.textContent = "⏳ Загружаем видеошаблоны...";
+ grid.innerHTML = "";
+ pagination.style.display = "none";
 
  try{
 
-  const response = await fetch(API_URL + "/templates",{
-   method:"GET"
-  });
+  const response = await fetch(API_URL + "/templates?type=1");
 
   const data = await response.json();
 
@@ -509,102 +463,296 @@ async function loadPixVerseTemplates(){
    throw new Error(data.message || "Не удалось загрузить шаблоны");
   }
 
-  const templates = data.templates || [];
+  allTemplates = Array.isArray(data.templates)
+   ? data.templates : [];
 
-  if(templates.length === 0){
+  if(!allTemplates.length){
    message.textContent = "Пока нет доступных видеошаблонов.";
    return;
   }
 
-  message.textContent = "";
+  message.textContent =
+   "Загружено шаблонов: " + allTemplates.length;
 
-  templates.forEach(function(template){
-
-   const card = document.createElement("div");
-   card.className = "template-card";
-
-   const title =
-    template.display_name ||
-    template.name ||
-    "AI видеошаблон";
-
-   const description =
-    template.display_prompt ||
-    "Создай уникальное видео с этим эффектом.";
-
-   const templateId = template.template_id;
-
-   const previewUrl = template.thumbnail_video_url;
-
-   if(previewUrl){
-    const video = document.createElement("video");
-    video.className = "template-preview";
-    video.src = previewUrl;
-    video.autoplay = true;
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-    card.appendChild(video);
-   }else{
-    const preview = document.createElement("div");
-    preview.className = "template-preview";
-    preview.style.display = "flex";
-    preview.style.alignItems = "center";
-    preview.style.justifyContent = "center";
-    preview.style.fontSize = "55px";
-    preview.textContent = "🎬";
-    card.appendChild(preview);
-   }
-
-   const info = document.createElement("div");
-   info.className = "template-info";
-
-   const heading = document.createElement("h3");
-   heading.textContent = title;
-
-   const descriptionText = document.createElement("p");
-   descriptionText.textContent = description;
-
-   const button = document.createElement("button");
-   button.type = "button";
-   button.textContent = "Выбрать шаблон";
-
-   button.addEventListener("click",function(){
-    selectPixVerseTemplate(templateId,title);
-   });
-
-   info.appendChild(heading);
-   info.appendChild(descriptionText);
-   info.appendChild(button);
-
-   card.appendChild(info);
-   grid.appendChild(card);
-
-  });
+  applyTemplateFilters();
 
  }catch(error){
 
   console.error("PixVerse templates error:",error);
 
   message.textContent =
-   "Не удалось загрузить шаблоны. Попробуйте обновить страницу.";
+   "❌ Не удалось загрузить шаблоны. Попробуйте обновить страницу.";
 
  }
 }
 
-// ШАБЛОНДУ ТАНДОО
+// Поиск и фильтрация
 
-function selectPixVerseTemplate(templateId,title){
+function applyTemplateFilters(){
+
+ const search = document.getElementById("templateSearch")
+  .value.trim().toLowerCase();
+
+ const sort = document.getElementById("templateSort").value;
+
+ filteredTemplates = allTemplates.filter(template => {
+
+  const title = (
+   template.display_name || template.name || ""
+  ).toLowerCase();
+
+  const description = (
+   template.display_prompt || ""
+  ).toLowerCase();
+
+  const matchesSearch =
+   title.includes(search) || description.includes(search);
+
+  const requirements = getTemplateInputs(template);
+
+  let matchesSort = true;
+
+  if(sort === "one"){
+   matchesSort = requirements.imageCount === 1;
+  }
+
+  if(sort === "two"){
+   matchesSort = requirements.imageCount === 2;
+  }
+
+  if(sort === "text"){
+   matchesSort = requirements.textInputs.length > 0;
+  }
+
+  return matchesSearch && matchesSort;
+
+ });
+
+ currentPage = 1;
+ renderTemplates();
+}
+
+function renderTemplates(){
+
+ grid.innerHTML = "";
+
+ if(!filteredTemplates.length){
+  message.textContent = "По вашему запросу шаблоны не найдены.";
+  pagination.style.display = "none";
+  return;
+ }
+
+ const totalPages = Math.ceil(filteredTemplates.length / PAGE_SIZE);
+
+ if(currentPage > totalPages) currentPage = totalPages;
+
+ const start = (currentPage - 1) * PAGE_SIZE;
+ const pageTemplates = filteredTemplates.slice(
+  start,start + PAGE_SIZE
+ );
+
+ message.textContent =
+  "Найдено шаблонов: " + filteredTemplates.length;
+
+ pageTemplates.forEach(template => {
+
+  const card = document.createElement("div");
+  card.className = "template-card";
+
+  const title =
+   template.display_name || template.name || "AI видеошаблон";
+
+  const description =
+   template.display_prompt ||
+   "Создай уникальное видео с этим эффектом.";
+
+  const templateId = template.template_id;
+  const requirements = getTemplateInputs(template);
+
+  const previewUrl = template.thumbnail_video_url;
+
+  if(previewUrl){
+
+   const video = document.createElement("video");
+   video.className = "template-preview";
+   video.src = previewUrl;
+   video.muted = true;
+   video.loop = true;
+   video.playsInline = true;
+   video.preload = "none";
+   video.setAttribute("playsinline","");
+   video.setAttribute("webkit-playsinline","");
+
+   card.appendChild(video);
+
+  }else{
+
+   const preview = document.createElement("div");
+   preview.className = "template-preview";
+   preview.style.display = "flex";
+   preview.style.alignItems = "center";
+   preview.style.justifyContent = "center";
+   preview.style.fontSize = "55px";
+   preview.textContent = "🎬";
+
+   card.appendChild(preview);
+
+  }
+
+  const info = document.createElement("div");
+  info.className = "template-info";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const descriptionText = document.createElement("p");
+  descriptionText.textContent = description;
+
+  const details = document.createElement("p");
+  details.style.marginTop = "9px";
+
+  if(requirements.imageCount > 2){
+   details.textContent =
+    "📸 Требуется фотографий: " + requirements.imageCount +
+    ". Пока не поддерживается.";
+  }else{
+   details.textContent =
+    "📸 Фотографий: " + requirements.imageCount +
+    (requirements.textInputs.length ? " · ✏️ Есть текстовое поле" : "");
+  }
+
+  const button = document.createElement("button");
+  button.type = "button";
+
+  const supported = requirements.imageCount <= 2;
+
+  button.textContent = supported
+   ? "Выбрать шаблон"
+   : "Пока недоступен";
+
+  button.disabled = !supported;
+
+  button.addEventListener("click",function(){
+
+   selectPixVerseTemplate(template);
+
+  });
+
+  info.appendChild(heading);
+  info.appendChild(descriptionText);
+  info.appendChild(details);
+  info.appendChild(button);
+
+  card.appendChild(info);
+  grid.appendChild(card);
+
+ });
+
+ pagination.style.display = totalPages > 1 ? "flex" : "none";
+
+ document.getElementById("pageInfo").textContent =
+  currentPage + " / " + totalPages;
+
+ document.getElementById("prevPage").disabled =
+  currentPage <= 1;
+
+ document.getElementById("nextPage").disabled =
+  currentPage >= totalPages;
+
+ // Видео запускаются только у видимых карточек
+
+ const videos = grid.querySelectorAll("video");
+
+ if("IntersectionObserver" in window){
+
+  const observer = new IntersectionObserver(entries => {
+
+   entries.forEach(entry => {
+
+    const video = entry.target;
+
+    if(entry.isIntersecting){
+     video.play().catch(()=>{});
+    }else{
+     video.pause();
+    }
+
+   });
+
+  },{threshold:0.25});
+
+  videos.forEach(video => observer.observe(video));
+
+ }else{
+
+  videos.forEach(video => video.play().catch(()=>{}));
+
+ }
+}
+
+// Переключение страниц
+
+document.getElementById("prevPage").addEventListener("click",function(){
+
+ if(currentPage > 1){
+  currentPage--;
+  renderTemplates();
+  document.getElementById("templates").scrollIntoView({
+   behavior:"smooth"
+  });
+ }
+
+});
+
+document.getElementById("nextPage").addEventListener("click",function(){
+
+ const totalPages = Math.ceil(filteredTemplates.length / PAGE_SIZE);
+
+ if(currentPage < totalPages){
+  currentPage++;
+  renderTemplates();
+  document.getElementById("templates").scrollIntoView({
+   behavior:"smooth"
+  });
+ }
+
+});
+
+document.getElementById("templateSearch").addEventListener(
+ "input",applyTemplateFilters
+);
+
+document.getElementById("templateSort").addEventListener(
+ "change",applyTemplateFilters
+);
+
+// Тандалган шаблон үчүн форманы даярдоо
+
+function selectPixVerseTemplate(template){
+
+ const templateId = template.template_id;
 
  if(!templateId){
   alert("Не удалось определить ID шаблона.");
   return;
  }
 
+ const requirements = getTemplateInputs(template);
+
+ if(requirements.imageCount > 2){
+  alert("Этот шаблон требует более двух фотографий. Пока он не поддерживается.");
+  return;
+ }
+
+ const title =
+  template.display_name || template.name || "AI видеошаблон";
+
  selectedPixVerseTemplate = {
   id:String(templateId),
-  name:String(title)
+  name:String(title),
+  imageInputs:requirements.imageInputs,
+  textInputs:requirements.textInputs,
+  imageCount:requirements.imageCount
  };
 
  const select = document.querySelector(
@@ -617,17 +765,93 @@ function selectPixVerseTemplate(templateId,title){
 
  selectedBox.style.display = "block";
  selectedBox.textContent =
-  "✅ Выбран шаблон: " + title;
+  "✅ Выбран шаблон: " + title +
+  " | ID: " + templateId;
+
+ // Скрываем и настраиваем поля фотографий
+
+ const photo1Block = document.getElementById("photo1Block");
+ const photo2Block = document.getElementById("photo2Block");
+
+ const photo1 = document.querySelector('[name="photo"]');
+ const photo2 = document.querySelector('[name="photo2"]');
+
+ const count = requirements.imageCount;
+
+ photo1Block.style.display = count >= 1 ? "block" : "none";
+ photo2Block.style.display = count >= 2 ? "block" : "none";
+
+ photo1.required = count >= 1;
+ photo2.required = count >= 2;
+
+ if(count >= 1){
+  const firstName = requirements.imageInputs[0]?.name || "Фото 1";
+  document.getElementById("photo1Label").textContent =
+   "📸 " + firstName + " (обязательно)";
+ }
+
+ if(count >= 2){
+  const secondName = requirements.imageInputs[1]?.name || "Фото 2";
+  document.getElementById("photo2Label").textContent =
+   "📸 " + secondName + " (обязательно)";
+ }
+
+ // Текстовые поля шаблона
+
+ const templateInputs = document.getElementById("templateInputs");
+ templateInputs.innerHTML = "";
+
+ if(requirements.textInputs.length){
+
+  templateInputs.style.display = "block";
+
+  const titleText = document.createElement("p");
+  titleText.textContent = "✏️ Дополнительные данные шаблона";
+  titleText.style.color = "#d8b4fe";
+  titleText.style.marginBottom = "12px";
+
+  templateInputs.appendChild(titleText);
+
+  requirements.textInputs.forEach((item,index) => {
+
+   const label = document.createElement("label");
+   label.textContent = item.name || ("Текст " + (index + 1));
+
+   const input = document.createElement("input");
+   input.type = "text";
+   input.dataset.templateText = "true";
+   input.dataset.inputKey = item.input_key || "";
+   input.placeholder = item.default_value || "Введите текст";
+   input.value = item.default_value || "";
+   input.maxLength = 500;
+
+   templateInputs.appendChild(label);
+   templateInputs.appendChild(input);
+
+  });
+
+  const hint = document.createElement("p");
+  hint.className = "hint";
+  hint.textContent =
+   "Указанный текст будет добавлен к информации вашего заказа.";
+
+  templateInputs.appendChild(hint);
+
+ }else{
+
+  templateInputs.style.display = "none";
+
+ }
+
+ // Добавляем информацию в сообщение
 
  const messageField = document.querySelector(
   '#dreamixOrder textarea[name="message"]'
  );
 
- const templateNote =
+ messageField.value =
   "Выбран PixVerse шаблон: " + title +
   "\nID шаблона: " + templateId;
-
- messageField.value = templateNote;
 
  document.querySelector(".order-section").scrollIntoView({
   behavior:"smooth"
@@ -635,7 +859,35 @@ function selectPixVerseTemplate(templateId,title){
 
 }
 
-// ЗАКАЗ ЖӨНӨТҮҮ
+function clearTemplateSelection(){
+
+ document.getElementById("selectedTemplate").style.display = "none";
+
+ const templateInputs = document.getElementById("templateInputs");
+ templateInputs.innerHTML = "";
+ templateInputs.style.display = "none";
+
+ const photo1Block = document.getElementById("photo1Block");
+ const photo2Block = document.getElementById("photo2Block");
+
+ const photo1 = document.querySelector('[name="photo"]');
+ const photo2 = document.querySelector('[name="photo2"]');
+
+ photo1Block.style.display = "block";
+ photo2Block.style.display = "block";
+
+ photo1.required = true;
+ photo2.required = false;
+
+ document.getElementById("photo1Label").textContent =
+  "Загрузите фотографию";
+
+ document.getElementById("photo2Label").textContent =
+  "Дополнительная фотография (необязательно)";
+
+}
+
+// Заказ жөнөтүү
 
 document.getElementById("dreamixOrder").addEventListener(
  "submit",
@@ -644,10 +896,26 @@ document.getElementById("dreamixOrder").addEventListener(
   e.preventDefault();
 
   const form = this;
-  const button = form.querySelector('button[type="submit"]');
+  const button = document.getElementById("submitOrder");
   const result = document.getElementById("orderMessage");
 
   if(!form.reportValidity()) return;
+
+  if(selectedPixVerseTemplate){
+
+   const count = selectedPixVerseTemplate.imageCount;
+
+   if(count >= 1 && !form.querySelector('[name="photo"]').files.length){
+    result.textContent = "❌ Загрузите первую фотографию.";
+    return;
+   }
+
+   if(count >= 2 && !form.querySelector('[name="photo2"]').files.length){
+    result.textContent = "❌ Загрузите вторую фотографию.";
+    return;
+   }
+
+  }
 
   button.disabled = true;
   button.textContent = "Отправка...";
@@ -657,16 +925,43 @@ document.getElementById("dreamixOrder").addEventListener(
 
    const formData = new FormData(form);
 
+   // Информация о выбранном шаблоне
+
    if(selectedPixVerseTemplate){
+
+    let extraInfo = "";
+
+    extraInfo += "\n\n--- PIXVERSE TEMPLATE ---";
+    extraInfo += "\nНазвание: " + selectedPixVerseTemplate.name;
+    extraInfo += "\nTemplate ID: " + selectedPixVerseTemplate.id;
+
+    // Сохраняем текстовые данные в сообщении заказа
+
+    const textFields = document.querySelectorAll(
+     '#templateInputs [data-template-text="true"]'
+    );
+
+    textFields.forEach((field,index) => {
+
+     extraInfo += "\nТекстовое поле " + (index + 1) + ": " +
+      field.value;
+
+     if(field.dataset.inputKey){
+      extraInfo += "\nInput key: " + field.dataset.inputKey;
+     }
+
+    });
+
+    const originalMessage =
+     form.querySelector('[name="message"]').value || "";
+
     formData.set(
      "message",
-     "Выбран PixVerse шаблон: " +
-     selectedPixVerseTemplate.name +
-     "\nID шаблона: " +
-     selectedPixVerseTemplate.id +
-     "\n\n" +
-     (form.querySelector('[name="message"]').value || "")
+     originalMessage + extraInfo
     );
+
+    formData.set("videoType","PixVerse видеошаблон");
+
    }
 
    const response = await fetch(API_URL + "/order",{
@@ -686,13 +981,15 @@ document.getElementById("dreamixOrder").addEventListener(
    form.reset();
 
    selectedPixVerseTemplate = null;
-
-   document.getElementById("selectedTemplate").style.display = "none";
+   clearTemplateSelection();
 
   }catch(error){
 
+   console.error("Order error:",error);
+
    result.textContent =
-    "❌ " + (error.message || "Ошибка соединения. Попробуйте ещё раз.");
+    "❌ " + (error.message ||
+    "Ошибка соединения. Попробуйте ещё раз.");
 
   }finally{
 
@@ -700,10 +997,11 @@ document.getElementById("dreamixOrder").addEventListener(
    button.textContent = "Отправить заказ";
 
   }
+
  }
 );
 
-// ШАБЛОНДОРДУ САЙТ АЧЫЛГАНДА ЖҮКТӨӨ
+// Инициализация
 
 loadPixVerseTemplates();
 
